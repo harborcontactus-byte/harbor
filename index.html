@@ -582,7 +582,7 @@
     <div class="res-grid">
       <div class="res-card">
         <h3>Kömək istəyirəm</h3>
-        <p>Sənə lazım olan əşyanı anonim şəkildə bildir. Məlumatların yalnız komanda tərəfindən görünəcək.</p>
+        <p>Sənə lazım olan əşyanı bildir. Əsl adını yazmağa ehtiyac yoxdur, rumuz kifayətdir.</p>
         <div class="item-list">
           <span class="item-chip">Binder</span>
           <span class="item-chip">Body tape</span>
@@ -590,10 +590,12 @@
           <span class="item-chip">Gigiyena vasitələri</span>
           <span class="item-chip">Digər</span>
         </div>
-        <form onsubmit="event.preventDefault(); showConfirm('req-confirm');">
+        <form name="komek-isteyirem" method="POST" data-netlify="true" netlify-honeypot="website" data-confirm="req-confirm">
+          <input type="hidden" name="form-name" value="komek-isteyirem">
+          <p hidden><label>Bu sahəni boş saxla <input name="website" tabindex="-1" autocomplete="off"></label></p>
           <div>
             <label>Nəyə ehtiyacın var?</label>
-            <select required>
+            <select name="ehtiyac" required>
               <option value="">Seç...</option>
               <option>Binder</option>
               <option>Body tape</option>
@@ -604,11 +606,11 @@
           </div>
           <div>
             <label>Əlavə qeyd (ölçü, təcililik və s.)</label>
-            <textarea placeholder="İstəyə bağlı"></textarea>
+            <textarea name="qeyd" maxlength="1000" placeholder="İstəyə bağlı"></textarea>
           </div>
           <div>
             <label>Sənə necə çatmaq olar? (anonim rumuz, email, Telegram və s.)</label>
-            <input type="text" required placeholder="Məs. @rumuz və ya email">
+            <input type="text" name="elaqe" maxlength="200" autocomplete="off" required placeholder="Məs. @rumuz və ya email">
           </div>
           <button type="submit" class="btn primary" style="align-self:flex-start;">Göndər</button>
           <div class="confirm" id="req-confirm">Qəbul olundu. Komanda tezliklə səninlə əlaqə saxlayacaq.</div>
@@ -623,10 +625,12 @@
           <span class="item-chip">Pulla dəstək</span>
           <span class="item-chip">Çatdırılmada köməkçi oluram</span>
         </div>
-        <form onsubmit="event.preventDefault(); showConfirm('help-confirm');">
+        <form name="komek-etmek-isteyirem" method="POST" data-netlify="true" netlify-honeypot="website" data-confirm="help-confirm">
+          <input type="hidden" name="form-name" value="komek-etmek-isteyirem">
+          <p hidden><label>Bu sahəni boş saxla <input name="website" tabindex="-1" autocomplete="off"></label></p>
           <div>
             <label>Necə kömək etmək istəyirsən?</label>
-            <select required>
+            <select name="komek_novu" required>
               <option value="">Seç...</option>
               <option>Əşya bağışlayacam</option>
               <option>Pulla dəstək olacam</option>
@@ -635,14 +639,14 @@
           </div>
           <div>
             <label>Əlaqə (email və ya Telegram)</label>
-            <input type="text" required placeholder="Məs. email@domen.com">
+            <input type="text" name="elaqe" maxlength="200" autocomplete="off" required placeholder="Məs. email@domen.com">
           </div>
           <button type="submit" class="btn primary" style="align-self:flex-start;">Göndər</button>
           <div class="confirm" id="help-confirm">Təşəkkürlər. Tezliklə səninlə əlaqə saxlanılacaq.</div>
         </form>
       </div>
     </div>
-    <p class="note" style="margin-top:24px;">Bütün müraciətlər məxfi saxlanılır. Real istifadə üçün formaların təhlükəsiz backend (məs. şifrələnmiş verilənlər bazası) ilə qoşulması tövsiyə olunur.</p>
+    <p class="note" style="margin-top:24px;">Müraciətlər saytın hostinq xidmətində (Netlify) saxlanılır və onları Harbor komandası oxuyur. Xidmət IP ünvanı kimi texniki məlumatı da qeyd edə bilər. Təhlükəsizliyin üçün əsl adını, ev ünvanını və sənəd məlumatlarını yazma.</p>
   </section>
 
   <!-- CONTACT -->
@@ -921,6 +925,32 @@
     box.textContent = 'Təşəkkürlər. ' + amt + ' AZN dəstəyin qeydə alındı.';
     box.classList.add('show');
   }
+
+  // ---- help forms (Netlify Forms) ----
+  document.querySelectorAll('form[data-confirm]').forEach(form=>{
+    const box = document.getElementById(form.dataset.confirm);
+    const okText = box.textContent;
+    const btn = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      box.classList.remove('show');
+      btn.disabled = true;
+      try{
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString()
+        });
+        if(!res.ok) throw new Error(res.status);
+        form.reset();
+        box.textContent = okText;
+      } catch(err){
+        box.textContent = 'Göndərmək alınmadı. Yenidən cəhd et və ya harbor.contactus@gmail.com ünvanına yaz.';
+      }
+      btn.disabled = false;
+      box.classList.add('show');
+    });
+  });
 
   function showConfirm(id){
     document.getElementById(id).classList.add('show');
