@@ -9,6 +9,8 @@
 <script src="js/marked.min.js"></script>
 <script src="js/sifre.js"></script>
 <script src="js/dil.js"></script>
+<script src="js/melumat.js"></script>
+<script>try{ if(localStorage.getItem('harbor-rejim') === 'dark') document.documentElement.dataset.theme = 'dark'; }catch{}</script>
 <style>
   :root{
     --ink:#1D2733;
@@ -23,6 +25,16 @@
     --line-dark: rgba(29,39,51,0.12);
     --radius: 3px;
   }
+  /* tünd rejim: tünd səthlər (başlıq, kartlar) öz rənglərini saxlayır */
+  html[data-theme="dark"]{
+    --ink:#ECE8E1; --ink-soft:#AAB8C5; --paper:#131B24; --paper-dim:#263342; --panel:#202D3A;
+    --line-dark:rgba(246,244,240,0.16); color-scheme:dark;
+  }
+  html[data-theme="dark"] :is(header.site, .exit-btn, .announce-bar, .confirm){ --ink:#1D2733; --paper:#F6F4F0; --paper-dim:#EAE6DE; }
+  html[data-theme="dark"] :is(.latest-card, .impact-block, .contact-email){ --paper:#F6F4F0; }
+  html[data-theme="dark"] .ticker{ background:#4A2D3A; }
+  html[data-theme="dark"] .btn.primary:hover{ background:#fff; }
+  html[data-theme="dark"] .btn.primary{ color:#131B24; }
   *{box-sizing:border-box;}
   [hidden]{ display:none !important; }
   html{scroll-behavior:smooth; overflow-x:clip;}
@@ -160,6 +172,30 @@
   .socials a:hover{ opacity:1; color:var(--accent-soft); }
   .socials svg{ width:17px; height:17px; }
 
+  .icon-btn{
+    flex-shrink:0; width:40px; height:40px; border:none; border-radius:50%; background:none; color:var(--paper-dim);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background 0.15s ease;
+  }
+  .icon-btn:hover{ background:rgba(237,232,220,0.12); color:var(--paper); }
+  .icon-btn:focus-visible{ outline:2px solid var(--accent-soft); }
+  .header-tools{ display:flex; align-items:center; gap:2px; margin-left:auto; }
+  .header-tools .lang-select{ margin-left:6px; }
+  @media (max-width:370px){ .icon-btn{ width:32px; } .nav-wrap{ padding-left:14px !important; padding-right:14px !important; } }
+  .search-input{ width:100%; font-size:1.1rem; padding:14px 16px; margin-bottom:12px; }
+  .detail-actions{ margin-top:32px; }
+  .info-body{ max-width:68ch; font-size:1.02rem; }
+  .info-body h3{ font-size:1.25rem; margin:1.6em 0 0.5em; }
+  .info-body ul, .info-body ol{ padding-left:1.3em; margin:0 0 1em; }
+  .info-body li{ margin-bottom:0.45em; }
+  .info-card{ border:1px solid var(--line-dark); border-radius:var(--radius); padding:16px 20px; margin:0 0 12px; }
+  .info-card strong{ display:block; font-size:1.05rem; }
+  .info-card p{ margin:4px 0 0; color:var(--ink-soft); }
+  .info-card .links{ display:flex; flex-wrap:wrap; gap:4px 20px; margin-top:4px; }
+  .info-card .links a{ display:inline-block; padding:6px 0; font-weight:600; overflow-wrap:anywhere; }
+  .story-form{ max-width:640px; }
+  .story-form textarea{ min-height:220px; width:100%; }
+  .story-form input, .story-form select{ width:100%; }
+  .preview-bar{ background:var(--accent); color:#1D2733; text-align:center; padding:8px 16px; font-size:0.85rem; font-weight:600; }
   .lang-select{
     flex-shrink:0; margin-left:auto; background:var(--ink); color:var(--paper);
     border:1px solid rgba(246,244,240,0.35); border-radius:999px; padding:7px 10px; font-size:0.85rem; cursor:pointer;
@@ -341,6 +377,7 @@
   .safety{ border-left:3px solid var(--accent); padding:4px 0 4px 20px; margin:0 0 32px; }
   .safety h3{ font-size:1.2rem; }
   .safety p{ margin-bottom:0.6em; }
+  .text-link{ background:none; border:none; padding:0; font:inherit; font-weight:600; color:inherit; text-decoration:underline; cursor:pointer; }
   label{ font-size:0.85rem; color:var(--ink-soft); font-weight:600; }
   input, textarea, select{
     border:1px solid var(--line-dark); border-radius:var(--radius);
@@ -405,8 +442,8 @@
   @media (max-width: 1080px){
     .nav-wrap{ padding:14px 20px; }
     .menu-toggle{ display:flex; }
-    .lang-select{ order:1; }
-    .menu-toggle{ order:2; }
+    .header-tools{ order:1; }
+    .menu-toggle{ order:2; margin-left:0; }
     nav.tabs{
       display:none; position:absolute; top:100%; left:0; right:0;
       flex-direction:column; align-items:stretch; gap:2px;
@@ -434,6 +471,8 @@
 </style>
 </head>
 <body>
+
+<div class="preview-bar" id="previewBar" hidden>Baxış rejimi: bu səhifədəki qaralamaları ziyarətçilər görmür.</div>
 
 <div class="announce-bar" id="announceBar" hidden>
   <span id="announceText">Təcili köməyə ehtiyacın varsa, "Ehtiyaclar" bölməsi həmişə açıqdır.</span>
@@ -481,12 +520,16 @@
       </div>
     </nav>
 
+    <div class="header-tools">
+      <button type="button" class="icon-btn" id="searchBtn" aria-label="Axtarış" title="Axtarış"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button>
+      <button type="button" class="icon-btn" id="themeBtn"></button>
     <select class="lang-select" id="langSelect" aria-label="Dil">
-      <option value="az" lang="az">Azərbaycanca</option>
-      <option value="en" lang="en">English</option>
-      <option value="ru" lang="ru">Русский</option>
-      <option value="tr" lang="tr">Türkçe</option>
+      <option value="az" aria-label="Azərbaycanca">AZ</option>
+      <option value="en" aria-label="English">EN</option>
+      <option value="ru" aria-label="Русский">RU</option>
+      <option value="tr" aria-label="Türkçe">TR</option>
     </select>
+    </div>
   </div>
 </header>
 
@@ -589,6 +632,7 @@
       </div>
     </div>
     <div class="article-list" id="article-list"></div>
+    <div class="cta-row"><button class="btn ghost" onclick="goPage('story')">Hekayəni göndər</button></div>
   </section>
 
   <!-- NEWS -->
@@ -613,7 +657,49 @@
       <p class="lang-note" id="detail-note" hidden></p>
       <div class="article-body" id="detail-body"></div>
       <p class="source-line" id="detail-source" hidden></p>
+      <div class="detail-actions"><button type="button" class="btn ghost" id="copyLink">Linki kopyala</button></div>
     </div>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="page" id="page-search">
+    <div class="section-head"><h2>Axtarış</h2></div>
+    <input type="search" class="search-input" id="searchInput" placeholder="Məqalə, xəbər və podcast axtar" aria-label="Məqalə, xəbər və podcast axtar" autocomplete="off">
+    <div class="article-list" id="search-list" aria-live="polite"></div>
+  </section>
+
+  <!-- INFO: təcili kömək, suallar, məxfilik (bax: js/melumat.js) -->
+  <section class="page" id="page-info">
+    <div class="section-head"><h2 id="info-title"></h2></div>
+    <div class="info-body" id="info-body"></div>
+  </section>
+
+  <!-- STORY -->
+  <section class="page" id="page-story">
+    <div class="section-head"><h2>Hekayəni göndər</h2></div>
+    <p>Yaşadığını, öyrəndiyini və ya başqalarına demək istədiyini yaz. Dərc etməzdən əvvəl adları, yerləri və səni tanıda biləcək detalları çıxarırıq.</p>
+    <div class="safety" data-forms="open" hidden>
+      <p>Yazdıqların göndərilməzdən əvvəl şifrələnir və onu yalnız Harbor komandası oxuya bilir. Başqa insanların adını və ünvanını yazma.</p>
+    </div>
+    <div class="safety" data-forms="closed">
+      <h3>Formalar hazırda bağlıdır</h3>
+      <p>Bizə <a href="mailto:harbor.contactus@gmail.com">harbor.contactus@gmail.com</a> ünvanına yaza bilərsən.</p>
+    </div>
+    <form class="story-form" method="post" data-secure="Hekayə" data-confirm="story-confirm" data-ok="Təşəkkürlər. Hekayən bizə çatdı.">
+      <fieldset disabled>
+        <div><label for="st-text">Hekayən</label><textarea id="st-text" name="Hekayə" required maxlength="5000"></textarea></div>
+        <div><label for="st-use">Dərc edə bilərik?</label>
+          <select id="st-use" name="Dərc" required>
+            <option value="">Seç...</option>
+            <option value="Bəli, adsız">Bəli, adsız</option>
+            <option value="Bəli, rumuzla">Bəli, rumuzla</option>
+            <option value="Xeyr, yalnız komanda oxusun">Xeyr, yalnız komanda oxusun</option>
+          </select></div>
+        <div><label for="st-contact">Rumuz və ya əlaqə</label><input id="st-contact" type="text" name="Əlaqə" maxlength="200" autocomplete="off" placeholder="İstəyə bağlı"></div>
+        <button type="submit" class="btn primary" style="align-self:flex-start;">Göndər</button>
+      </fieldset>
+      <div class="confirm" id="story-confirm" role="status"></div>
+    </form>
   </section>
 
   <!-- PODCAST -->
@@ -645,12 +731,13 @@
   <!-- RESOURCES -->
   <section class="page" id="page-resources">
     <div class="section-head"><h2>Ehtiyaclar</h2></div>
-    <div class="safety" id="formOpen" hidden>
+    <div class="safety" data-info hidden><p>Təhlükədəsən? <button type="button" class="text-link" onclick="openInfo('urgent')">Təcili kömək səhifəsinə keç</button></p></div>
+    <div class="safety" data-forms="open" hidden>
       <h3>Sənin təhlükəsizliyin birinci yerdədir</h3>
       <p>Adını soruşmuruq, rumuz kifayətdir. Yazdıqların göndərilməzdən əvvəl şifrələnir və onu yalnız Harbor komandası oxuya bilir. IP ünvanını müraciətlə birlikdə saxlamırıq. Müraciətlər 30 gündən sonra silinir.</p>
       <p>Əlaqə üçün adın və nömrən görünməyən ayrıca hesab istifadə et, ev ünvanını yazma. İnternet provayderin bu sayta daxil olduğunu görə bilər. Bunu gizlətmək istəyirsənsə, Tor Browser istifadə et.</p>
     </div>
-    <div class="safety" id="formClosed">
+    <div class="safety" data-forms="closed">
       <h3>Formalar hazırda bağlıdır</h3>
       <p>Bizə <a href="mailto:harbor.contactus@gmail.com">harbor.contactus@gmail.com</a> ünvanına yaza bilərsən.</p>
     </div>
@@ -757,7 +844,15 @@
       <button onclick="goPage('news')">Xəbərlər</button>
       <button onclick="goPage('resources')">Ehtiyaclar</button>
       <button onclick="goPage('donate')">Dəstək ol</button>
+      <button onclick="goPage('story')">Hekayəni göndər</button>
       <button onclick="goPage('contact')">Əlaqə</button>
+    </div>
+
+    <div class="foot-links" data-info hidden>
+      <span>Məlumat</span>
+      <button onclick="openInfo('urgent')">Təcili kömək</button>
+      <button onclick="openInfo('faq')">Suallar</button>
+      <button onclick="openInfo('privacy')">Məxfilik</button>
     </div>
 
     <div class="foot-socials" data-socials hidden>
@@ -783,6 +878,9 @@
   // ---- languages (bax: js/dil.js) ----
   const D = HarborDil;
   const t = D.t;
+  // ?baxis=1: qaralamaları və hələ dərc olunmamış səhifələri göstərir
+  const PREVIEW = new URLSearchParams(location.search).has('baxis');
+  document.getElementById('previewBar').hidden = !PREVIEW;
   D.scan(document.body);
   D.apply();
 
@@ -820,6 +918,8 @@
     if(canDonate) document.getElementById('donateLink').href = donate;
     document.getElementById('donateOpen').hidden = !canDonate;
     document.getElementById('donateClosed').hidden = canDonate;
+
+    document.querySelectorAll('[data-info]').forEach(el=>{ el.hidden = !(PREVIEW || site.info_pages === true); });
 
     document.querySelectorAll('[data-socials]').forEach(box=>{
       box.hidden = !box.querySelector('a:not([hidden])');
@@ -873,7 +973,7 @@
 
   // ---- content (content/*.json, editable via /admin) ----
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-  const newest = list => (list || []).filter(x => x && x.title).slice().sort((a,b)=> D.dateKey(b.date) - D.dateKey(a.date));
+  const newest = list => (list || []).filter(x => x && x.title && (PREVIEW || !x.draft)).slice().sort((a,b)=> D.dateKey(b.date) - D.dateKey(a.date));
   const muted = az => `<p style="color:var(--ink-soft);">${esc(t(az))}</p>`;
   const REGIONS = { 'qafqaz': 'Qafqaz', 'dünya': 'Dünya' };
   const data = { articles: null, news: null, episodes: null }; // null: yüklənir, 'error': alınmadı
@@ -906,6 +1006,7 @@
     const text = D.field(item, main);
     if(main === 'body' && typeof marked !== 'undefined') $('body').innerHTML = marked.parse(text);
     else { const p = document.createElement('p'); p.textContent = text; $('body').replaceChildren(p); }
+    document.getElementById('copyLink').textContent = t('Linki kopyala');
     const url = String(item.source_url || '');
     const src = String(item.source || '').trim();
     $('source').hidden = !src && !url.startsWith('https://');
@@ -916,6 +1017,99 @@
       $('source').append(a);
     } else $('source').append(src);
   }
+
+  // ---- paylaşma linki ----
+  // Ünvan sətri dəyişmir ki, oxunan yazıların adı brauzer tarixçəsində qalmasın.
+  const AZ = { 'ə':'e','ı':'i','ö':'o','ü':'u','ş':'s','ç':'c','ğ':'g' };
+  const slug = item => String(item.title).toLocaleLowerCase('az').replace(/[əıöüşçğ]/g, c => AZ[c])
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
+  document.getElementById('copyLink').addEventListener('click', async e=>{
+    const link = location.origin + '/#' + (opened.kind === 'news' ? 'xeber' : 'meqale') + '/' + slug(opened.item);
+    try{ await navigator.clipboard.writeText(link); e.target.textContent = t('Link kopyalandı'); }
+    catch{ prompt(t('Linki kopyala'), link); }
+  });
+  function openFromHash(){
+    const m = location.hash.match(/^#(xeber|meqale)\/([a-z0-9-]+)$/);
+    if(!m) return;
+    const kind = m[1] === 'xeber' ? 'news' : 'articles';
+    const item = Array.isArray(data[kind]) && data[kind].find(x => slug(x) === m[2]);
+    history.replaceState(null, '', location.pathname + location.search);
+    if(item) openItem(item, kind); else goPage(kind);
+  }
+  window.addEventListener('hashchange', openFromHash);
+
+  // ---- axtarış ----
+  const searchInput = document.getElementById('searchInput');
+  const fold = s => String(s || '').toLocaleLowerCase('az').replace(/[əıöüşçğ]/g, c => AZ[c]).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  function renderSearch(){
+    const words = fold(searchInput.value).split(/\s+/).filter(Boolean);
+    const el = document.getElementById('search-list');
+    if(words.join('').length < 2){ el.replaceChildren(); return; }
+    const hits = ['news', 'articles', 'episodes'].flatMap(kind => (Array.isArray(data[kind]) ? data[kind] : []).filter(x=>{
+      const text = fold([x, x.en, x.ru, x.tr].filter(Boolean).map(v => [v.title, v.desc, v.body].join(' ')).join(' '));
+      return words.every(w => text.includes(w));
+    }).map(item => ({ item, kind })));
+    if(!hits.length){ el.innerHTML = muted('Heç nə tapılmadı.'); return; }
+    el.replaceChildren(...hits.map(({ item, kind })=>{
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'article-row';
+      row.innerHTML = `<div class="date">${esc(D.formatDate(item.date))}</div><div><h3>${esc(D.field(item,'title'))}</h3><p>${esc(D.field(item,'desc'))}</p></div>
+        <div class="tag">${esc(t({ news:'Xəbər', articles:'Məqalə', episodes:'Podcast' }[kind]))}</div>`;
+      row.addEventListener('click', ()=> kind === 'episodes' ? goPage('podcast') : openItem(item, kind));
+      return row;
+    }));
+  }
+  searchInput.addEventListener('input', renderSearch);
+  document.getElementById('searchBtn').addEventListener('click', ()=>{ goPage('search'); searchInput.focus({ preventScroll:true }); });
+
+  // ---- məlumat səhifələri ----
+  let infoKey = null;
+  function openInfo(key){ infoKey = key; renderInfo(); goPage('info'); }
+  function renderInfo(){
+    if(!infoKey) return;
+    const page = HarborMelumat[infoKey][D.lang];
+    document.getElementById('info-title').textContent = page.title;
+    const make = (tag, text) => { const el = document.createElement(tag); el.textContent = text; return el; };
+    document.getElementById('info-body').replaceChildren(...page.blocks.map(b=>{
+      if(typeof b === 'string') return make('p', b);
+      if(b.h) return make('h3', b.h);
+      if(b.go){ const el = make('button', HarborMelumat[b.go][D.lang].title); el.className = 'btn ghost'; el.type = 'button'; el.onclick = ()=> openInfo(b.go); return el; }
+      if(b.card){
+        const el = make('div', ''); el.className = 'info-card';
+        el.append(make('strong', b.card.name));
+        if(b.card.text) el.append(make('p', b.card.text));
+        const links = make('div', ''); links.className = 'links';
+        b.card.links.forEach(([text, href])=>{
+          const a = make('a', text); a.href = href;
+          if(href.startsWith('https:')){ a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+          links.append(a);
+        });
+        el.append(links);
+        return el;
+      }
+      const list = document.createElement(b.ol ? 'ol' : 'ul');
+      (b.ol || b.ul).forEach(x => list.append(make('li', x)));
+      return list;
+    }));
+  }
+
+  // ---- tünd rejim ----
+  const themeBtn = document.getElementById('themeBtn');
+  function renderTheme(){
+    const dark = document.documentElement.dataset.theme === 'dark';
+    themeBtn.innerHTML = dark
+      ? '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/></svg>'
+      : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>';
+    themeBtn.title = t(dark ? 'Açıq rejim' : 'Tünd rejim');
+    themeBtn.setAttribute('aria-label', themeBtn.title);
+  }
+  themeBtn.addEventListener('click', ()=>{
+    const dark = document.documentElement.dataset.theme !== 'dark';
+    if(dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
+    try{ localStorage.setItem('harbor-rejim', dark ? 'dark' : 'light'); }catch{}
+    renderTheme();
+  });
 
   document.querySelectorAll('nav.tabs button').forEach(btn=>{
     btn.addEventListener('click', ()=> goPage(btn.dataset.page));
@@ -1067,14 +1261,15 @@
 
   // ---- load and render ----
   function renderAll(){
-    renderArticles(); renderLatestCards(); renderNews(); renderEpisodes(); renderTicker(); renderDetail(); applySettings();
+    renderArticles(); renderLatestCards(); renderNews(); renderEpisodes(); renderTicker(); renderDetail(); applySettings(); renderSearch(); renderInfo(); renderTheme();
   }
   Promise.all(['articles', 'news', 'episodes'].map(name =>
     fetch('content/' + name + '.json')
       .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
       .then(json => { data[name] = newest(json[name]); })
       .catch(err => { data[name] = 'error'; console.error(name + '.json yüklənmədi:', err); })
-  )).then(renderAll);
+  )).then(()=>{ renderAll(); openFromHash(); });
+  renderTheme();
 
   const langSelect = document.getElementById('langSelect');
   langSelect.value = D.lang;
@@ -1109,8 +1304,7 @@
         box.classList.add('show');
       });
     });
-    document.getElementById('formOpen').hidden = false;
-    document.getElementById('formClosed').hidden = true;
+    document.querySelectorAll('[data-forms]').forEach(el=>{ el.hidden = el.dataset.forms !== 'open'; });
   }
 
   fetch('content/acar.json', { cache: 'no-store' })

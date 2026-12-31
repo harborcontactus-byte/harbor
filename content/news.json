@@ -1,3 +1,154 @@
 {
-  "news": []
+  "news": [
+    {
+      "draft": true,
+      "date": "2026-12-28",
+      "region": "dünya",
+      "title": "BMT: LGBTİQ+ insanlara qarşı təqib hamı üçün təhlükədir",
+      "desc": "BMT-nin insan haqları rəhbəri bir çox ölkədə artan həbs və məhdudiyyətlərə diqqət çəkib.",
+      "body": "BMT-nin insan haqları üzrə ali komissarı Folker Türk 28 dekabrda LGBTİQ+ insanlara qarşı hücumların və məhdudlaşdırıcı qanunların artdığını bildirib. Onun sözlərinə görə, bir azlığa nifrət adiləşəndə bu, başqa qruplara da yönələ bilər.\n\nTənqid olunan ölkələr arasında Seneqal, Türkiyə, Belarus və Rusiya var. Müsbət addım kimi isə Trinidad və Tobaqo, Macarıstan və Nepaldakı dəyişikliklər göstərilib.",
+      "source": "UN News",
+      "source_url": "https://news.un.org/en/story/2026/12/1169080",
+      "en": {
+        "title": "UN: persecution of LGBTIQ+ people puts everyone at risk",
+        "desc": "The UN human rights chief has pointed to growing arrests and restrictions in many countries.",
+        "body": "On 28 December, UN High Commissioner for Human Rights Volker Türk said attacks on LGBTIQ+ people and restrictive laws are on the rise. In his view, once hatred of one minority becomes normal, other groups can be next.\n\nSenegal, Türkiye, Belarus and Russia are among the countries criticised. Changes in Trinidad and Tobago, Hungary and Nepal were named as progress."
+      },
+      "ru": {
+        "title": "ООН: преследование ЛГБТИК+ людей опасно для всех",
+        "desc": "Глава ООН по правам человека указал на рост арестов и ограничений во многих странах.",
+        "body": "28 декабря верховный комиссар ООН по правам человека Фолькер Тюрк заявил, что нападений на ЛГБТИК+ людей и ограничительных законов становится больше. По его словам, когда ненависть к одному меньшинству становится нормой, под ударом могут оказаться и другие.\n\nСреди стран, которые он критикует, Сенегал, Турция, Беларусь и Россия. Как прогресс названы изменения в Тринидаде и Тобаго, Венгрии и Непале."
+      },
+      "tr": {
+        "title": "BM: LGBTİQ+ kişilere yönelik zulüm herkes için tehlike",
+        "desc": "BM insan hakları yetkilisi birçok ülkede artan tutuklama ve kısıtlamalara dikkat çekti.",
+        "body": "BM İnsan Hakları Yüksek Komiseri Volker Türk, 28 Aralık'ta LGBTİQ+ kişilere yönelik saldırıların ve kısıtlayıcı yasaların arttığını söyledi. Ona göre bir azınlığa nefret olağanlaşınca sıra başka gruplara da gelebilir.\n\nEleştirilen ülkeler arasında Senegal, Türkiye, Belarus ve Rusya var. Trinidad ve Tobago, Macaristan ve Nepal'deki değişiklikler ise ilerleme olarak gösterildi."
+      }
+    },
+    {
+      "draft": true,
+      "date": "2026-12-23",
+      "region": "qafqaz",
+      "title": "Azərbaycanda sığortalar tranzisiya ilə bağlı tibbi xidməti əhatə etmir",
+      "desc": "Minority Azerbaijan 9 sığorta şirkətinin açıq qaydalarını araşdırıb.",
+      "body": "Araşdırmaya görə, 9 könüllü tibbi sığorta şirkətindən 5-i cinsi uyğunlaşdırma əməliyyatını qaydalarında açıq şəkildə istisna edir. Heç biri hormon terapiyasını ödəyəcəyini yazmır. Həmin 5 şirkətdən birinin lisenziyası noyabrda ləğv olunub.\n\nMüəlliflər yalnız dərc olunmuş qaydalara baxıblar, şirkətlərin konkret qərarları yoxlanılmayıb.",
+      "source": "Minority Azerbaijan",
+      "source_url": "https://minorityaze.org/en/2054-azerbaijani-insurers-exclude-gender-affirming-care",
+      "en": {
+        "title": "Insurers in Azerbaijan leave out transition-related care",
+        "desc": "Minority Azerbaijan reviewed the public rules of nine insurance companies.",
+        "body": "According to the review, five of nine voluntary health insurers openly exclude gender-affirming surgery. None states that it pays for hormone therapy. One of the five lost its licence in November.\n\nThe authors looked only at published rules, not at how companies decide individual claims."
+      },
+      "ru": {
+        "title": "Страховые компании Азербайджана не покрывают помощь, связанную с переходом",
+        "desc": "Minority Azerbaijan изучил открытые правила девяти страховых компаний.",
+        "body": "Согласно обзору, пять из девяти компаний добровольного медицинского страхования прямо исключают гендерно-аффирмативные операции. Ни одна не указывает, что оплачивает гормональную терапию. Одна из пяти в ноябре лишилась лицензии.\n\nАвторы изучали только опубликованные правила, а не решения по конкретным случаям."
+      },
+      "tr": {
+        "title": "Azerbaycan'da sigortalar geçiş süreciyle ilgili sağlık hizmetlerini kapsamıyor",
+        "desc": "Minority Azerbaijan dokuz sigorta şirketinin açık kurallarını inceledi.",
+        "body": "İncelemeye göre dokuz gönüllü sağlık sigortası şirketinden beşi cinsiyet uyum ameliyatını açıkça kapsam dışı bırakıyor. Hiçbiri hormon tedavisini karşıladığını belirtmiyor. Beş şirketten birinin lisansı kasımda iptal edildi.\n\nYazarlar yalnızca yayımlanmış kurallara baktı, şirketlerin tek tek kararlarını incelemedi."
+      }
+    },
+    {
+      "draft": true,
+      "date": "2026-12-17",
+      "region": "dünya",
+      "title": "Polşada məhkəmə uşağın iki anasını tanıdı",
+      "desc": "Krakov məhkəməsi İspaniyada verilmiş doğum şəhadətnaməsinin qeydə alınmasını tələb edib.",
+      "body": "Qız 2018-ci ildə İspaniyada doğulub, sənədində valideyn kimi iki qadın yazılıb. Polşa qeydiyyat idarəsi bu sənədi qəbul etməmişdi. 17 dekabrda Krakov inzibati məhkəməsi onun qeydə alınmasına qərar verib.\n\nQərar hələ qəti deyil, ondan şikayət verilə bilər.",
+      "source": "Minority Azerbaijan",
+      "source_url": "https://minorityaze.org/en/2055-polish-court-recognises-childs-two-mothers",
+      "en": {
+        "title": "Polish court recognises a child's two mothers",
+        "desc": "A court in Kraków has ordered the registration of a birth certificate issued in Spain.",
+        "body": "The girl was born in Spain in 2018, and her certificate names two women as parents. The Polish registry had refused to accept it. On 17 December, an administrative court in Kraków ordered it to be recorded.\n\nThe decision is not final and can still be appealed."
+      },
+      "ru": {
+        "title": "Суд в Польше признал двух матерей ребёнка",
+        "desc": "Суд в Кракове обязал зарегистрировать свидетельство о рождении, выданное в Испании.",
+        "body": "Девочка родилась в Испании в 2018 году, и в её документе родителями указаны две женщины. Польский загс отказался его принять. 17 декабря административный суд в Кракове постановил внести документ в реестр.\n\nРешение не окончательное, его можно обжаловать."
+      },
+      "tr": {
+        "title": "Polonya'da mahkeme çocuğun iki annesini tanıdı",
+        "desc": "Krakov'daki mahkeme İspanya'da verilen doğum belgesinin kaydedilmesine karar verdi.",
+        "body": "Kız çocuğu 2018'de İspanya'da doğdu ve belgesinde ebeveyn olarak iki kadın yazıyor. Polonya nüfus idaresi belgeyi kabul etmemişti. 17 Aralık'ta Krakov idare mahkemesi belgenin kaydedilmesine hükmetti.\n\nKarar kesin değil, itiraz edilebilir."
+      }
+    },
+    {
+      "draft": true,
+      "date": "2026-12-10",
+      "region": "qafqaz",
+      "title": "\"201\": zorakılığı anonim bildirmək üçün yeni vasitə",
+      "desc": "Barama və Nafas Azərbaycanda LGBTİQ+ insanlara qarşı halları qeydə almaq üçün onlayn forma açıb.",
+      "body": "Forma 10 dekabrda, İnsan Hüquqları Günündə istifadəyə verilib. Zorakılıq və ya ayrı-seçkilik yaşayan insan bunu adını yazmadan bildirə bilər. Məlumat hesabat, araşdırma və hüquq müdafiəsi üçün istifadə oluna bilər.\n\n\"201\" təcili yardım xidməti deyil. Təhlükədəsənsə, 112-yə zəng et.",
+      "source": "Minority Azerbaijan",
+      "source_url": "https://minorityaze.org/en/2046-201-anonymous-reporting-of-anti-lgbtiq-violence",
+      "en": {
+        "title": "\"201\": a new way to report violence anonymously",
+        "desc": "Barama and Nafas have opened an online form to record incidents against LGBTIQ+ people in Azerbaijan.",
+        "body": "The form went online on 10 December, Human Rights Day. People who face violence or discrimination can report it without giving their name. The data may be used for reports, research and advocacy.\n\n\"201\" is not an emergency service. If you are in danger, call 112."
+      },
+      "ru": {
+        "title": "«201»: новый способ анонимно сообщить о насилии",
+        "desc": "Barama и Nafas открыли онлайн-форму для учёта случаев против ЛГБТИК+ людей в Азербайджане.",
+        "body": "Форма заработала 10 декабря, в День прав человека. О насилии или дискриминации можно сообщить, не называя имени. Данные могут использоваться для отчётов, исследований и правозащитной работы.\n\n«201» не экстренная служба. Если ты в опасности, звони 112."
+      },
+      "tr": {
+        "title": "\"201\": şiddeti anonim bildirmek için yeni bir yol",
+        "desc": "Barama ve Nafas, Azerbaycan'da LGBTİQ+ kişilere yönelik olayları kaydetmek için çevrimiçi form açtı.",
+        "body": "Form 10 Aralık İnsan Hakları Günü'nde yayına girdi. Şiddet veya ayrımcılık yaşayanlar bunu adını vermeden bildirebilir. Veriler rapor, araştırma ve savunuculuk için kullanılabilir.\n\n\"201\" acil yardım hizmeti değildir. Tehlikedeysen 112'yi ara."
+      }
+    },
+    {
+      "draft": true,
+      "date": "2026-12-08",
+      "region": "dünya",
+      "title": "Yaponiyada məhkəmə xaricdə bağlanmış nikahı tanıdı",
+      "desc": "Fransada evlənən iki qadının nikahı Yaponiya qanunlarına görə etibarlı sayılıb.",
+      "body": "Ailə məhkəməsi 1 dekabrda Amaqasaki şəhərinə cütlüyün Fransada aldığı nikah sənədini qəbul etməyi tapşırıb. Cütlük 2018-ci ildə evlənib, şəhər sənədi qəbul etməyəndə isə məhkəməyə müraciət edib.\n\nYaponiyada eynicinsli cütlüklər hələ də evlənə bilmir. Şəhər qərardan şikayət verə bilər.",
+      "source": "ABC News / AP",
+      "source_url": "https://abcnews.com/International/wireStory/japanese-court-orders-city-accept-same-sex-couples-138756763",
+      "en": {
+        "title": "Japanese court recognises a marriage made abroad",
+        "desc": "The marriage of two women who wed in France has been found valid under Japanese law.",
+        "body": "On 1 December, a family court told the city of Amagasaki to accept the marriage certificate the couple received in France. They married in 2018 and went to court after the city turned the document down.\n\nSame-sex couples still cannot marry in Japan. The city may appeal."
+      },
+      "ru": {
+        "title": "Суд в Японии признал брак, заключённый за границей",
+        "desc": "Брак двух женщин, заключённый во Франции, признан действительным по законам Японии.",
+        "body": "1 декабря семейный суд обязал город Амагасаки принять свидетельство о браке, полученное парой во Франции. Они поженились в 2018 году и обратились в суд, когда город отказался принять документ.\n\nВ Японии однополые пары по-прежнему не могут вступить в брак. Город может обжаловать решение."
+      },
+      "tr": {
+        "title": "Japonya'da mahkeme yurt dışında yapılan evliliği tanıdı",
+        "desc": "Fransa'da evlenen iki kadının evliliği Japon hukukuna göre geçerli sayıldı.",
+        "body": "Aile mahkemesi 1 Aralık'ta Amagasaki kentine, çiftin Fransa'da aldığı evlilik belgesini kabul etmesini söyledi. Çift 2018'de evlenmiş, kent belgeyi reddedince mahkemeye başvurmuştu.\n\nJaponya'da eşcinsel çiftler hâlâ evlenemiyor. Kent karara itiraz edebilir."
+      }
+    },
+    {
+      "draft": true,
+      "date": "2026-11-24",
+      "region": "qafqaz",
+      "title": "Tbilisi Pride fəaliyyətini Brüsselə köçürdü",
+      "desc": "Təşkilat Gürcüstanda işləməyin artıq çox təhlükəli olduğunu deyir.",
+      "body": "Təşkilat indi Avropanın Forbidden Colours qurumunun Brüsseldəki ofisində işləyir. Köçmə 18 noyabrda elan olunub. Səbəb kimi LGBTQ+ əleyhinə qanunlar, vətəndaş cəmiyyətinə qoyulan məhdudiyyətlər və ifrat sağçı qrupların hücumları göstərilir.\n\nTbilisi Pride işini mühacirətdən davam etdirəcəyini bildirib.",
+      "source": "Los Angeles Blade",
+      "source_url": "https://www.losangelesblade.com/2026/11/24/georgian-lgbtq-rights-group-forced-into-exile/",
+      "en": {
+        "title": "Tbilisi Pride moves its work to Brussels",
+        "desc": "The organisation says working in Georgia has become too dangerous.",
+        "body": "The group is now based in the Brussels office of the European organisation Forbidden Colours. The move was announced on 18 November. Anti-LGBTQ+ laws, limits on civil society and attacks by far-right groups are given as reasons.\n\nTbilisi Pride says it will carry on its work from exile."
+      },
+      "ru": {
+        "title": "Tbilisi Pride перенёс работу в Брюссель",
+        "desc": "Организация говорит, что работать в Грузии стало слишком опасно.",
+        "body": "Теперь команда работает в брюссельском офисе европейской организации Forbidden Colours. О переезде объявили 18 ноября. Среди причин называют законы против ЛГБТК+, ограничения для гражданского общества и нападения ультраправых групп.\n\nTbilisi Pride заявляет, что продолжит работу из эмиграции."
+      },
+      "tr": {
+        "title": "Tbilisi Pride çalışmalarını Brüksel'e taşıdı",
+        "desc": "Kuruluş, Gürcistan'da çalışmanın artık çok tehlikeli olduğunu söylüyor.",
+        "body": "Ekip artık Avrupa kuruluşu Forbidden Colours'ın Brüksel'deki ofisinde çalışıyor. Taşınma 18 Kasım'da duyuruldu. Neden olarak LGBTQ+ karşıtı yasalar, sivil topluma getirilen kısıtlamalar ve aşırı sağcı grupların saldırıları gösteriliyor.\n\nTbilisi Pride çalışmalarını sürgünden sürdüreceğini belirtiyor."
+      }
+    }
+  ]
 }

@@ -78,6 +78,7 @@ collections:
             add_to_top: true
             required: false
             fields:
+              - { label: "Qaralama (saytda görünmür)", name: "draft", widget: "boolean", default: false, required: false }
               - { label: "Tarix", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
               - label: "Bölmə"
                 name: "region"
@@ -186,3 +187,4 @@ collections:
           - { label: "Instagram linki", name: "instagram", widget: "string", required: false, hint: "https:// ilə başlamalıdır. Boş qalsa, ikon gizlənir" }
           - { label: "Telegram linki", name: "telegram", widget: "string", required: false, hint: "https:// ilə başlamalıdır. Boş qalsa, ikon gizlənir" }
           - { label: "İanə linki", name: "donate_url", widget: "string", required: false, hint: "Məsələn, Kofe.al səhifənin linki. https:// ilə başlamalıdır. Boş qalsa, ianə düyməsi gizlənir" }
+          - { label: "Məlumat səhifələrini göstər (təcili kömək, suallar, məxfilik)", name: "info_pages", widget: "boolean", default: false, required: false }

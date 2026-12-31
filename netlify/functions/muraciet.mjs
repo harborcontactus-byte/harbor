@@ -9,12 +9,12 @@ export default async (req) => {
   let m;
   try {
     const raw = await req.text();
-    if (raw.length > 8000) return new Response(null, { status: 413 });
+    if (raw.length > 24000) return new Response(null, { status: 413 });
     m = JSON.parse(raw);
   } catch {
     return new Response(null, { status: 400 });
   }
-  if (!m || m.v !== 1 || !field(m.epk, 88, 88) || !field(m.iv, 16, 16) || !field(m.ct, 5000, 6000)) {
+  if (!m || m.v !== 1 || !field(m.epk, 88, 88) || !field(m.iv, 16, 16) || !field(m.ct, 21868, 21868)) {
     return new Response(null, { status: 400 });
   }
   // Yalnız gün saxlanılır, dəqiq saat yox.
