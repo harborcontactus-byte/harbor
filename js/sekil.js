@@ -30,16 +30,13 @@ window.HarborSekil = (() => {
     azadliq: (c) => `<path d="M318 190Q268 176 238 104Q300 108 334 156Q352 96 412 70Q414 146 366 184Q392 186 420 174Q404 222 344 226Q300 230 262 252Q282 214 318 190Z" fill="${c.soft}"/><path d="M334 156Q352 96 412 70Q414 146 366 184Q346 176 334 156Z" fill="${c.alt}"/><circle cx="392" cy="188" r="4" fill="${c.main}"/>`,
     mehdudiyyet: (c) => `<path d="M284 160V126A36 36 0 0 1 356 126V160" fill="none" stroke="${c.main}" stroke-width="16"/><rect x="254" y="156" width="132" height="104" rx="14" fill="${c.alt}"/><circle cx="320" cy="198" r="14" fill="${c.soft}"/><path d="M313 204H327L332 236H308Z" fill="${c.soft}"/>`,
     kofta: (c) => `<path d="M270 78L212 112L236 162L262 148V262H378V148L404 162L428 112L370 78Q352 108 320 108Q288 108 270 78Z" fill="${c.soft}"/><path d="M270 78Q288 108 320 108Q352 108 370 78L354 70Q342 90 320 90Q298 90 286 70Z" fill="${c.alt}"/>` + line('M262 178H378M262 206H378', c.alt, 9),
-    // binder geyinmiş trans kişi, üstündən açıq köynək
-    binder: (c) => `<path d="M304 104H336V136Q340 146 380 152L392 360H248L260 152Q300 146 304 136Z" fill="#C88E68"/><path d="M304 122Q320 134 336 122V128Q320 142 304 128Z" fill="#A8704E"/>
+    // binder, üstündən açıq köynək; kadr boyundan aşağıdır, üz göstərilmir
+    binder: (c) => `<g transform="translate(320 0) scale(1.32) translate(-320 -114)"><path d="M304 90H336V136Q340 146 380 152L392 400H248L260 152Q300 146 304 136Z" fill="#C88E68"/>
       <path d="M278 149L298 145Q302 174 320 174Q338 174 342 145L362 149Q362 180 380 192V256Q320 266 260 256V192Q278 180 278 149Z" fill="${c.main}"/>
       <path d="M284 194Q320 204 356 194V250Q320 256 284 250Z" fill="none" stroke="${c.soft}" stroke-width="3.500" stroke-dasharray="7 6" stroke-linecap="round" opacity=".75"/><path d="M260 243Q320 253 380 243V256Q320 266 260 256Z" fill="${c.soft}" opacity=".35"/>
-      <path d="M284 143Q236 150 222 178Q206 220 198 360H262L268 214Q262 176 284 143Z" fill="${c.alt}"/><path d="M356 143Q404 150 418 178Q434 220 442 360H378L372 214Q378 176 356 143Z" fill="${c.alt}"/>
+      <path d="M284 143Q236 150 222 178Q206 220 196 400H262L268 214Q262 176 284 143Z" fill="${c.alt}"/><path d="M356 143Q404 150 418 178Q434 220 444 400H378L372 214Q378 176 356 143Z" fill="${c.alt}"/>
       <path d="M240 208L232 350M400 208L408 350" fill="none" stroke="${c.main}" stroke-width="4" stroke-linecap="round" opacity=".45"/>
-      <path d="M284 143L268 158L282 182L294 146ZM356 143L372 158L358 182L346 146Z" fill="${c.soft}"/>
-      <ellipse cx="320" cy="82" rx="31" ry="36" fill="#C88E68"/><circle cx="288" cy="86" r="8" fill="#C88E68"/><circle cx="352" cy="86" r="8" fill="#C88E68"/>
-      <path d="M286 80Q280 40 316 36Q362 32 357 84Q351 80 350 60Q324 66 306 54Q294 62 290 84Z" fill="#3A2620"/>
-      <path d="M307 84V88M333 84V88" stroke="#3A2620" stroke-width="5" stroke-linecap="round"/><path d="M311 101Q320 107 329 101" fill="none" stroke="#3A2620" stroke-width="3" stroke-linecap="round"/>`,
+      <path d="M284 143L268 158L282 182L294 146ZM356 143L372 158L358 182L346 146Z" fill="${c.soft}"/></g>`,
     // dəridən qopan yapışqan lent, altında qızartı, yanında yara plastırı
     lent: (c) => `<circle cx="320" cy="158" r="112" fill="${c.main}"/><circle cx="320" cy="158" r="103" fill="#D9A27C"/><g transform="rotate(-16 320 158)">
       <path d="M340 130H392Q404 130 404 142V176Q404 188 392 188H300Z" fill="#C9503F" opacity=".5"/><path d="M344 142H386Q392 142 392 148V170Q392 176 386 176H322Z" fill="#C9503F" opacity=".5"/>
