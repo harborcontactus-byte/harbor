@@ -2,6 +2,23 @@
 <html lang="az">
 <head>
 <meta charset="UTF-8">
+<script>
+  // Tez çıxışdan sonra "geri" düyməsi Harbor-u yenidən göstərməsin
+  (function(){
+    function leaveAgain(){
+      try{
+        if(sessionStorage.getItem('harbor-cixis') !== '1') return false;
+        document.documentElement.style.display = 'none';
+        location.replace('https://www.google.com');
+        return true;
+      }catch(e){ return false; }
+    }
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if(nav && nav.type === 'back_forward') leaveAgain();
+    else try{ sessionStorage.removeItem('harbor-cixis'); }catch(e){}
+    addEventListener('pageshow', function(e){ if(e.persisted) leaveAgain(); });
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Harbor</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAzMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiByeD0iNiIgZmlsbD0iIzFEMjczMyIvPjxjaXJjbGUgY3g9IjE1IiBjeT0iMTUiIHI9IjEyLjUiIHN0cm9rZT0iIzZFQzZFOCIgc3Ryb2tlLXdpZHRoPSIxLjQiIG9wYWNpdHk9IjAuNTUiLz48cGF0aCBkPSJNNi41IDE4LjVDOSAyMC43IDEyIDIxLjggMTUgMjEuOEMxOCAyMS44IDIxIDIwLjcgMjMuNSAxOC41IiBzdHJva2U9IiNBOURFRjAiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMTUgNi41VjE3LjUiIHN0cm9rZT0iI0Q5N0M5OSIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNSA2LjVMMTguNiA4LjYiIHN0cm9rZT0iI0Q5N0M5OSIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE1IiBjeT0iMTcuNiIgcj0iMi4xIiBmaWxsPSIjRjZGNEYwIi8+PC9zdmc+">
@@ -34,7 +51,7 @@
     --line-dark:rgba(246,244,240,0.16); color-scheme:dark;
   }
   html[data-theme="dark"] :is(header.site, .exit-btn, .announce-bar, .confirm){ --ink:#1D2733; --paper:#F6F4F0; --paper-dim:#EAE6DE; }
-  html[data-theme="dark"] :is(.latest-card, .impact-block, .contact-email){ --paper:#F6F4F0; }
+  html[data-theme="dark"] :is(.impact-block, .contact-email){ --paper:#F6F4F0; }
   html[data-theme="dark"] .ticker{ background:#4A2D3A; }
   html[data-theme="dark"] .btn.primary:hover{ background:#fff; }
   html[data-theme="dark"] .btn.primary{ color:#131B24; }
@@ -265,22 +282,6 @@
   .pillar p{ font-size:0.95rem; color:var(--ink-soft); }
 
   /* ---- latest articles preview (home) ---- */
-  .latest-cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-  .latest-card{
-    background:var(--panel); color:var(--paper);
-    border-radius:var(--radius); padding:26px;
-    display:flex; flex-direction:column; justify-content:space-between;
-    min-height:170px; cursor:pointer; border:none; text-align:left;
-    font-family:inherit;
-  }
-  .latest-card:hover{ background:#1f2e3c; }
-  .latest-card .tag{
-    color:var(--accent-soft); font-size:0.76rem; font-weight:600;
-    text-transform:uppercase; letter-spacing:0.03em;
-  }
-  .latest-card h3{ color:var(--paper); font-size:1.1rem; margin:10px 0 0; }
-  .latest-card .date{ color:rgba(237,232,220,0.6); font-size:0.8rem; margin-top:14px; }
-
   /* ---- şəkilli xəbər kartları ---- */
   .news-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:24px; }
   .news-card{
@@ -367,8 +368,11 @@
   }
   .article-body img{ max-width:100%; border-radius:var(--radius); margin:1em 0; }
 
+  .episode-pic{ position:relative; width:220px; }
+  .episode-pic .news-pic{ border-radius:14px; }
+  .episode-pic .episode-play{ position:absolute; right:10px; bottom:10px; box-shadow:0 4px 14px rgba(0,0,0,0.25); }
   .episode-row{
-    display:grid; grid-template-columns: auto 1fr auto; gap:22px;
+    display:grid; grid-template-columns: auto 1fr auto; gap:24px;
     padding:22px 0; border-bottom:1px solid var(--line-dark);
     align-items:center;
   }
@@ -379,7 +383,7 @@
     font-size:1rem; flex-shrink:0; border:none; cursor:pointer;
   }
   .episode-play:hover{ background:var(--ink-soft); }
-  .episode-play:disabled{ opacity:0.35; cursor:default; background:var(--ink); }
+  .episode-play:disabled{ display:none; }
   .episode-row h3{ font-size:1.2rem; margin-bottom:4px; }
   .episode-row p{ font-size:0.92rem; color:var(--ink-soft); margin-bottom:0; }
   .episode-meta{ font-size:0.82rem; color:var(--berry); font-weight:600; white-space:nowrap; text-align:right; }
@@ -493,10 +497,10 @@
     .pillars{ grid-template-columns:1fr; }
       .res-grid{ grid-template-columns:1fr; }
     .article-row{ grid-template-columns:1fr; gap:6px; }
-    .episode-row{ grid-template-columns:auto 1fr; }
-    .episode-meta{ grid-column:2; text-align:left; }
+    .episode-row{ grid-template-columns:1fr; gap:14px; }
+    .episode-pic{ width:100%; }
+    .episode-meta{ text-align:left; }
     .impact-cards{ grid-template-columns:1fr; gap:20px; }
-    .latest-cards{ grid-template-columns:1fr; }
 
     .foot-grid{ flex-direction:column; gap:26px; }
   }
@@ -640,7 +644,7 @@
       <h2>Son yazılar</h2>
       <button class="btn ghost" onclick="goPage('articles')">Hamısına bax →</button>
     </div>
-    <div class="latest-cards" id="latest-cards">
+    <div class="news-grid" id="latest-cards">
       <p style="color:var(--ink-soft);">Yüklənir...</p>
     </div>
 
@@ -671,7 +675,7 @@
         <button class="chip" data-tag="hekayə">Şəxsi hekayə</button>
       </div>
     </div>
-    <div class="article-list" id="article-list"></div>
+    <div class="news-grid" id="article-list"></div>
     <div class="cta-row"><button class="btn ghost" onclick="goPage('story')">Hekayəni göndər</button></div>
   </section>
 
@@ -974,6 +978,8 @@
 
   // ---- quick exit ----
   function quickExit(){
+    try{ sessionStorage.setItem('harbor-cixis', '1'); }catch{}
+    document.documentElement.style.display = 'none';
     window.location.replace('https://www.google.com');
   }
   document.getElementById('exitBtn').addEventListener('click', quickExit);
@@ -990,8 +996,53 @@
   });
 
   // ---- navigation ----
+  // Yer brauzerin tarixçə girişində saxlanılır: yeniləyəndə və "geri" basanda itmir.
+  // Ünvan və başlıq dəyişmir, ona görə tarixçədə yalnız "Harbor" görünür.
+  history.scrollRestoration = 'manual';
+  let placeMode = 'push'; // 'push' | 'replace' | 'keep'
+  const jump = y => window.scrollTo({ top:y, behavior:'instant' });
+  function savePlace(extra){ history.replaceState({ ...history.state, ...extra }, ''); }
+  function rememberPlace(id, navId){
+    if(placeMode === 'keep') return;
+    const old = history.state || { id:'home' };
+    const place = { id, navId, tag:articleTag, region:newsRegion, y:0 };
+    if(id === 'article-detail'){ place.kind = opened.kind; place.slug = slug(opened.item); }
+    if(id === 'info') place.info = infoKey;
+    const same = old.id === place.id && old.slug === place.slug && old.info === place.info;
+    if(placeMode === 'replace' || same){ history.replaceState({ ...place, from:old.from }, ''); return; }
+    savePlace({ id:old.id, y:window.scrollY });
+    history.pushState({ ...place, from:old.id }, '');
+  }
+  function restorePlace(){
+    const s = history.state || { id:'home' };
+    if(!document.getElementById('page-' + s.id)) return;
+    articleTag = s.tag || 'hamısı';
+    newsRegion = s.region || '';
+    markFilters();
+    renderArticles(); renderNews();
+    if(s.id === 'article-detail'){
+      const item = Array.isArray(data[s.kind]) && data[s.kind].find(x => slug(x) === s.slug);
+      opened = item ? { item, kind:s.kind } : null;
+      if(!item && data[s.kind] !== null){ placeMode = 'replace'; goPage(s.kind || 'home'); placeMode = 'push'; return; }
+      renderDetail();
+    }
+    if(s.id === 'info'){ infoKey = HarborMelumat[s.info] ? s.info : 'faq'; renderInfo(); }
+    placeMode = 'keep';
+    goPage(s.id, s.navId);
+    placeMode = 'push';
+    jump(s.y || 0);
+  }
+  window.addEventListener('popstate', ()=>{ if(!location.hash) restorePlace(); });
+  let scrollTimer = null;
+  window.addEventListener('scroll', ()=>{
+    clearTimeout(scrollTimer);
+    const id = (history.state || {}).id || 'home';
+    scrollTimer = setTimeout(()=>{ if(((history.state || {}).id || 'home') === id) savePlace({ id, y:window.scrollY }); }, 200);
+  }, { passive:true });
+
   function goPage(id, navId){
     navId = navId || id;
+    rememberPlace(id, navId);
     document.querySelectorAll('section.page').forEach(s=>s.classList.remove('active'));
     document.getElementById('page-'+id).classList.add('active');
     document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
@@ -1000,7 +1051,7 @@
     navTabs.classList.remove('open');
     menuToggle.setAttribute('aria-expanded', 'false');
     document.getElementById('ticker').classList.toggle('off', id !== 'home');
-    window.scrollTo({top:0, behavior:'smooth'});
+    if(placeMode !== 'keep') jump(0);
   }
 
   // "Harbor" yazısı: ana səhifədəki "Harbor / liman" bölməsi
@@ -1015,6 +1066,7 @@
   // ---- content (content/*.json, editable via /admin) ----
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const newest = list => (list || []).filter(x => x && x.title && (PREVIEW || !x.draft)).slice().sort((a,b)=> D.dateKey(b.date) - D.dateKey(a.date));
+  const cap = s => s.charAt(0).toLocaleUpperCase(D.lang) + s.slice(1);
   const muted = az => `<p style="color:var(--ink-soft);">${esc(t(az))}</p>`;
   const REGIONS = { 'qafqaz': 'Qafqaz', 'dünya': 'Dünya' };
   const data = { articles: null, news: null, episodes: null }; // null: yüklənir, 'error': alınmadı
@@ -1035,12 +1087,12 @@
     const { item, kind } = opened;
     const $ = id => document.getElementById('detail-' + id);
     $('back').textContent = t(kind === 'news' ? '← Xəbərlərə qayıt' : '← Məqalələrə qayıt');
-    $('back').onclick = ()=> goPage(kind);
+    $('back').onclick = ()=>{ if((history.state || {}).from === kind) history.back(); else goPage(kind); };
     $('tag').textContent = labelOf(item);
     $('date').textContent = item.date ? ' · ' + D.formatDate(item.date) : '';
     $('title').textContent = D.field(item, 'title');
-    $('pic').hidden = kind !== 'news';
-    $('pic').innerHTML = kind === 'news' ? picture(item) : '';
+    $('pic').hidden = false;
+    $('pic').innerHTML = picture(item);
     const main = String(item.body || '').trim() ? 'body' : 'desc';
     const translated = D.has(item, main);
     $('note').hidden = translated;
@@ -1077,7 +1129,9 @@
     const kind = m[1] === 'xeber' ? 'news' : 'articles';
     const item = Array.isArray(data[kind]) && data[kind].find(x => slug(x) === m[2]);
     history.replaceState(null, '', location.pathname + location.search);
+    placeMode = 'replace';
     if(item) openItem(item, kind); else goPage(kind);
+    placeMode = 'push';
   }
   window.addEventListener('hashchange', openFromHash);
 
@@ -1159,26 +1213,13 @@
   });
 
   // ---- lists ----
-  function renderRows(elId, items, kind, emptyText, errorText){
-    const el = document.getElementById(elId);
-    if(items === null){ el.innerHTML = muted('Yüklənir...'); return; }
-    if(items === 'error'){ el.innerHTML = muted(errorText); return; }
-    if(!items.length){ el.innerHTML = muted(emptyText); return; }
-    el.replaceChildren(...items.map(item=>{
-      const row = document.createElement('button');
-      row.type = 'button';
-      row.className = 'article-row';
-      row.innerHTML = `<div class="date">${esc(D.formatDate(item.date))}</div>
-        <div><h3>${esc(D.field(item,'title'))}</h3><p>${esc(D.field(item,'desc'))}</p></div>
-        <div class="tag">${esc(labelOf(item))}</div>`;
-      row.addEventListener('click', ()=> openItem(item, kind));
-      return row;
-    }));
-  }
   const pick = (list, test) => Array.isArray(list) ? list.filter(test) : list;
 
   function renderArticles(){
-    renderRows('article-list', pick(data.articles, a => articleTag === 'hamısı' || a.tag === articleTag), 'articles', 'Hələ məqalə yoxdur.', 'Məqalələr yüklənə bilmədi.');
+    const el = document.getElementById('article-list');
+    const list = pick(data.articles, a => articleTag === 'hamısı' || a.tag === articleTag);
+    if(Array.isArray(list) && list.length) el.replaceChildren(...list.map(a => itemCard(a, 'articles')));
+    else el.innerHTML = muted(list === null ? 'Yüklənir...' : list === 'error' ? 'Məqalələr yüklənə bilmədi.' : 'Hələ məqalə yoxdur.');
   }
   // Paneldən yüklənmiş şəkil varsa, o; yoxdursa, mövzuya uyğun illüstrasiya
   function picture(n){
@@ -1188,26 +1229,26 @@
       img.src = src; img.alt = ''; img.loading = 'lazy';
       return img.outerHTML;
     }
-    return HarborSekil.draw(n.art, n.title);
+    return HarborSekil.draw(n.art, n.title, n.art_color);
   }
-  function newsCard(n){
+  function itemCard(n, kind){
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'news-card';
     card.innerHTML = `<div class="news-pic">${picture(n)}</div>
-      <div class="news-text"><div class="news-meta">${esc(labelOf(n))} · ${esc(D.formatDate(n.date))}</div>
+      <div class="news-text"><div class="news-meta">${esc(cap(labelOf(n)))}${n.date ? ' · ' + esc(D.formatDate(n.date)) : ''}</div>
       <h3>${esc(D.field(n,'title'))}</h3><p>${esc(D.field(n,'desc'))}</p></div>`;
-    card.addEventListener('click', ()=> openItem(n, 'news'));
+    card.addEventListener('click', ()=> openItem(n, kind));
     return card;
   }
   function renderNews(){
     const el = document.getElementById('news-list');
     const list = pick(data.news, n => !newsRegion || n.region === newsRegion);
-    if(Array.isArray(list) && list.length) el.replaceChildren(...list.map(newsCard));
+    if(Array.isArray(list) && list.length) el.replaceChildren(...list.map(n => itemCard(n, 'news')));
     else el.innerHTML = muted(list === null ? 'Yüklənir...' : list === 'error' ? 'Xəbərlər yüklənə bilmədi.' : 'Hələ xəbər yoxdur.');
     const latest = Array.isArray(data.news) ? data.news.slice(0, 3) : [];
     document.getElementById('home-news').hidden = !latest.length;
-    document.getElementById('home-news-list').replaceChildren(...latest.map(newsCard));
+    document.getElementById('home-news-list').replaceChildren(...latest.map(n => itemCard(n, 'news')));
   }
   function renderLatestCards(){
     const el = document.getElementById('latest-cards');
@@ -1215,14 +1256,7 @@
       el.innerHTML = muted(data.articles === null ? 'Yüklənir...' : data.articles === 'error' ? 'Məqalələr yüklənə bilmədi.' : 'Hələ məqalə yoxdur.');
       return;
     }
-    el.replaceChildren(...data.articles.slice(0,3).map(a=>{
-      const card = document.createElement('button');
-      card.type = 'button';
-      card.className = 'latest-card';
-      card.innerHTML = `<div><div class="tag">${esc(labelOf(a))}</div><h3>${esc(D.field(a,'title'))}</h3></div><div class="date">${esc(D.formatDate(a.date))}</div>`;
-      card.addEventListener('click', ()=> openItem(a, 'articles'));
-      return card;
-    }));
+    el.replaceChildren(...data.articles.slice(0,3).map(a => itemCard(a, 'articles')));
   }
 
   function bindFilter(id, onPick){
@@ -1232,8 +1266,12 @@
       onPick(chip.dataset);
     }));
   }
-  bindFilter('article-filter', d => { articleTag = d.tag; renderArticles(); });
-  bindFilter('news-filter', d => { newsRegion = d.region; renderNews(); });
+  bindFilter('article-filter', d => { articleTag = d.tag; savePlace({ id:'articles', navId:'articles', tag:d.tag }); renderArticles(); });
+  bindFilter('news-filter', d => { newsRegion = d.region; savePlace({ id:'news', navId:'news', region:d.region }); renderNews(); });
+  function markFilters(){
+    document.querySelectorAll('#article-filter .chip').forEach(c => c.classList.toggle('active', c.dataset.tag === articleTag));
+    document.querySelectorAll('#news-filter .chip').forEach(c => c.classList.toggle('active', c.dataset.region === newsRegion));
+  }
 
   // ---- ticker: ən yeni xəbər, məqalə və podcast başlıqları ----
   const ticker = document.getElementById('ticker');
@@ -1312,16 +1350,15 @@
     list.replaceChildren(...eps.map(e=>{
       const row = document.createElement('div');
       row.className = 'episode-row';
-      row.innerHTML = `<button class="episode-play">▶</button>
+      row.innerHTML = `<div class="episode-pic"><div class="news-pic">${picture(e)}</div><button class="episode-play">▶</button></div>
         <div><h3>${esc(D.field(e,'title'))}</h3><p>${esc(D.field(e,'desc'))}</p></div>
-        <div class="episode-meta">${esc(t('Bölüm'))} ${esc(e.num)}<span class="dur">${esc(String(e.dur || '').replace('dəq', t('dəq')))}</span></div>`;
+        <div class="episode-meta">${esc(t('Bölüm'))} ${esc(e.num)}<span class="dur">${esc(e.audio ? String(e.dur || '').replace('dəq', t('dəq')) : t('Tezliklə'))}</span></div>`;
       const btn = row.querySelector('.episode-play');
       if(e.audio){
         btn.dataset.src = e.audio;
         btn.addEventListener('click', ()=> toggleEpisode(e.audio));
       } else {
         btn.disabled = true;
-        btn.title = t('Səs hələ əlavə olunmayıb');
       }
       return row;
     }));
@@ -1337,8 +1374,9 @@
       .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
       .then(json => { data[name] = newest(json[name]); })
       .catch(err => { data[name] = 'error'; console.error(name + '.json yüklənmədi:', err); })
-  )).then(()=>{ renderAll(); openFromHash(); });
+  )).then(()=>{ renderAll(); if(location.hash) openFromHash(); else if(history.state) restorePlace(); });
   renderTheme();
+  if(history.state && history.state.id !== 'home' && !location.hash){ const y = history.state.y; restorePlace(); clearTimeout(scrollTimer); savePlace({ y }); } // yeniləyəndə ana səhifə bir anlıq görünməsin
 
   const langSelect = document.getElementById('langSelect');
   langSelect.value = D.lang;

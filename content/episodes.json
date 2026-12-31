@@ -16,7 +16,8 @@
       "tr": {
         "title": "Aileye açılmak: bir annenin hikâyesi",
         "desc": "Çocuğunun geçiş sürecini destekleyen bir annenin deneyimi."
-      }
+      },
+      "art": "aile"
     },
     {
       "num": "11",
@@ -34,7 +35,8 @@
       "tr": {
         "title": "Hukuki değişiklik süreci: rehber",
         "desc": "Bir avukatla sohbet: adım adım belge değişikliği."
-      }
+      },
+      "art": "mehkeme"
     },
     {
       "num": "10",
@@ -52,7 +54,8 @@
       "tr": {
         "title": "Beden ve kendini kabul",
         "desc": "Bir psikologla beden dismorfisi ve kendini kabul üzerine açık bir sohbet."
-      }
+      },
+      "art": "ayna"
     },
     {
       "num": "09",
@@ -70,7 +73,8 @@
       "tr": {
         "title": "Topluluk kurmak: Kafkasya deneyimi",
         "desc": "Aktivistlerle bölgede destek ağı kurmak üzerine."
-      }
+      },
+      "art": "destek"
     }
   ]
 }

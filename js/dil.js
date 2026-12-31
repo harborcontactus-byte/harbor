@@ -102,7 +102,7 @@ window.HarborDil = (() => {
     ['dəq', 'min', 'мин', 'dk'],
     ['Dinlə', 'Listen', 'Слушать', 'Dinle'],
     ['Dayandır', 'Pause', 'Пауза', 'Duraklat'],
-    ['Səs hələ əlavə olunmayıb', 'No audio yet', 'Аудио пока не добавлено', 'Ses henüz eklenmedi'],
+    ['Tezliklə', 'Coming soon', 'Скоро', 'Yakında'],
     ['Səsi açmaq mümkün olmadı.', 'The audio could not be played.', 'Не удалось воспроизвести аудио.', 'Ses açılamadı.'],
     // dəstək
     ['Verdiyin hər ianə birbaşa iki istiqamətə yönəlir: icma üzvlərinin bildirdiyi ehtiyac əşyalarının alınması və platformanın davamlı fəaliyyəti.',

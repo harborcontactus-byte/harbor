@@ -29,6 +29,42 @@ collections:
                 name: "tag"
                 widget: "select"
                 options: ["sağlamlıq", "hüquq", "hekayə"]
+              - label: "Şəkil: hazır illüstrasiya"
+                name: "art"
+                widget: "select"
+                default: "liman"
+                required: false
+                options:
+                  - { label: "Mayak (ümumi)", value: "liman" }
+                  - { label: "Tərəzi: məhkəmə", value: "mehkeme" }
+                  - { label: "Parlament: qanun", value: "qanun" }
+                  - { label: "Yer kürəsi", value: "dunya" }
+                  - { label: "Ürək: sağlamlıq", value: "saglamliq" }
+                  - { label: "Ailə", value: "aile" }
+                  - { label: "Üzüklər: nikah", value: "nikah" }
+                  - { label: "Qayıq: yol, mühacirət", value: "yol" }
+                  - { label: "Meqafon: kampaniya", value: "ses" }
+                  - { label: "Sənəd: hesabat, bələdçi", value: "sened" }
+                  - { label: "Quş: azadlıq, yaxşı xəbər", value: "azadliq" }
+                  - { label: "Qıfıl: məhdudiyyət", value: "mehdudiyyet" }
+                  - { label: "Köynək: geyim, binder", value: "kofta" }
+                  - { label: "Söhbət", value: "soz" }
+                  - { label: "Çanta: iş", value: "is" }
+                  - { label: "İnsanlar: icma, dəstək", value: "destek" }
+                  - { label: "Mikrofon", value: "mikrofon" }
+                  - { label: "Güzgü: özünüqəbul", value: "ayna" }
+                  - { label: "Gül", value: "gul" }
+              - label: "Şəkil: rəng"
+                name: "art_color"
+                widget: "select"
+                required: false
+                hint: "Boş qalsa, rəng avtomatik seçilir"
+                options:
+                  - { label: "Çəhrayı", value: "cehrayi" }
+                  - { label: "Mavi", value: "mavi" }
+                  - { label: "Tünd", value: "tund" }
+                  - { label: "Şaftalı", value: "saftali" }
+              - { label: "Şəkil: öz şəklini yüklə", name: "image", widget: "image", required: false, hint: "Yükləsən, illüstrasiyanın yerinə bu görünür. Yalnız istifadə hüququn olan və heç kimi tanıtmayan şəkil. Telefon şəkillərində məkan məlumatı ola bilər, əvvəlcə ekran şəklini çıxarıb onu yüklə" }
               - { label: "Başlıq", name: "title", widget: "string" }
               - { label: "Təsvir", name: "desc", widget: "text" }
               - { label: "Əsas mətn", name: "body", widget: "markdown" }
@@ -86,25 +122,42 @@ collections:
                 options:
                   - { label: "Qafqaz", value: "qafqaz" }
                   - { label: "Dünya", value: "dünya" }
-              - label: "İllüstrasiya"
+              - label: "Şəkil: hazır illüstrasiya"
                 name: "art"
                 widget: "select"
                 default: "liman"
                 required: false
                 options:
                   - { label: "Mayak (ümumi)", value: "liman" }
-                  - { label: "Məhkəmə", value: "mehkeme" }
-                  - { label: "Qanun, parlament", value: "qanun" }
-                  - { label: "Dünya", value: "dunya" }
-                  - { label: "Sağlamlıq", value: "saglamliq" }
+                  - { label: "Tərəzi: məhkəmə", value: "mehkeme" }
+                  - { label: "Parlament: qanun", value: "qanun" }
+                  - { label: "Yer kürəsi", value: "dunya" }
+                  - { label: "Ürək: sağlamlıq", value: "saglamliq" }
                   - { label: "Ailə", value: "aile" }
-                  - { label: "Nikah", value: "nikah" }
-                  - { label: "Yol, mühacirət", value: "yol" }
-                  - { label: "Səs, kampaniya", value: "ses" }
-                  - { label: "Hesabat, araşdırma", value: "sened" }
-                  - { label: "Azadlıq, yaxşı xəbər", value: "azadliq" }
-                  - { label: "Məhdudiyyət", value: "mehdudiyyet" }
-              - { label: "Öz şəklin", name: "image", widget: "image", required: false, hint: "İstəyə bağlı. Yalnız istifadə hüququn olan və insanları tanıtmayan şəkil. Boş qalsa, illüstrasiya görünür" }
+                  - { label: "Üzüklər: nikah", value: "nikah" }
+                  - { label: "Qayıq: yol, mühacirət", value: "yol" }
+                  - { label: "Meqafon: kampaniya", value: "ses" }
+                  - { label: "Sənəd: hesabat, bələdçi", value: "sened" }
+                  - { label: "Quş: azadlıq, yaxşı xəbər", value: "azadliq" }
+                  - { label: "Qıfıl: məhdudiyyət", value: "mehdudiyyet" }
+                  - { label: "Köynək: geyim, binder", value: "kofta" }
+                  - { label: "Söhbət", value: "soz" }
+                  - { label: "Çanta: iş", value: "is" }
+                  - { label: "İnsanlar: icma, dəstək", value: "destek" }
+                  - { label: "Mikrofon", value: "mikrofon" }
+                  - { label: "Güzgü: özünüqəbul", value: "ayna" }
+                  - { label: "Gül", value: "gul" }
+              - label: "Şəkil: rəng"
+                name: "art_color"
+                widget: "select"
+                required: false
+                hint: "Boş qalsa, rəng avtomatik seçilir"
+                options:
+                  - { label: "Çəhrayı", value: "cehrayi" }
+                  - { label: "Mavi", value: "mavi" }
+                  - { label: "Tünd", value: "tund" }
+                  - { label: "Şaftalı", value: "saftali" }
+              - { label: "Şəkil: öz şəklini yüklə", name: "image", widget: "image", required: false, hint: "Yükləsən, illüstrasiyanın yerinə bu görünür. Yalnız istifadə hüququn olan və heç kimi tanıtmayan şəkil. Telefon şəkillərində məkan məlumatı ola bilər, əvvəlcə ekran şəklini çıxarıb onu yüklə" }
               - { label: "Başlıq", name: "title", widget: "string" }
               - { label: "Qısa təsvir", name: "desc", widget: "text" }
               - { label: "Əsas mətn", name: "body", widget: "markdown", required: false }
@@ -156,6 +209,42 @@ collections:
             summary: "Bölüm {{num}} — {{title}}"
             fields:
               - { label: "Bölüm nömrəsi", name: "num", widget: "string", hint: "Məsələn: 13" }
+              - label: "Şəkil: hazır illüstrasiya"
+                name: "art"
+                widget: "select"
+                default: "liman"
+                required: false
+                options:
+                  - { label: "Mayak (ümumi)", value: "liman" }
+                  - { label: "Tərəzi: məhkəmə", value: "mehkeme" }
+                  - { label: "Parlament: qanun", value: "qanun" }
+                  - { label: "Yer kürəsi", value: "dunya" }
+                  - { label: "Ürək: sağlamlıq", value: "saglamliq" }
+                  - { label: "Ailə", value: "aile" }
+                  - { label: "Üzüklər: nikah", value: "nikah" }
+                  - { label: "Qayıq: yol, mühacirət", value: "yol" }
+                  - { label: "Meqafon: kampaniya", value: "ses" }
+                  - { label: "Sənəd: hesabat, bələdçi", value: "sened" }
+                  - { label: "Quş: azadlıq, yaxşı xəbər", value: "azadliq" }
+                  - { label: "Qıfıl: məhdudiyyət", value: "mehdudiyyet" }
+                  - { label: "Köynək: geyim, binder", value: "kofta" }
+                  - { label: "Söhbət", value: "soz" }
+                  - { label: "Çanta: iş", value: "is" }
+                  - { label: "İnsanlar: icma, dəstək", value: "destek" }
+                  - { label: "Mikrofon", value: "mikrofon" }
+                  - { label: "Güzgü: özünüqəbul", value: "ayna" }
+                  - { label: "Gül", value: "gul" }
+              - label: "Şəkil: rəng"
+                name: "art_color"
+                widget: "select"
+                required: false
+                hint: "Boş qalsa, rəng avtomatik seçilir"
+                options:
+                  - { label: "Çəhrayı", value: "cehrayi" }
+                  - { label: "Mavi", value: "mavi" }
+                  - { label: "Tünd", value: "tund" }
+                  - { label: "Şaftalı", value: "saftali" }
+              - { label: "Şəkil: öz şəklini yüklə", name: "image", widget: "image", required: false, hint: "Yükləsən, illüstrasiyanın yerinə bu görünür. Yalnız istifadə hüququn olan və heç kimi tanıtmayan şəkil. Telefon şəkillərində məkan məlumatı ola bilər, əvvəlcə ekran şəklini çıxarıb onu yüklə" }
               - { label: "Başlıq", name: "title", widget: "string" }
               - { label: "Təsvir", name: "desc", widget: "text" }
               - { label: "Müddət", name: "dur", widget: "string", hint: "Məsələn: 30 dəq" }

@@ -1,4 +1,4 @@
-// Xəbər illüstrasiyaları: Harbor rənglərində, koddan çəkilir. Mövzu paneldə "İllüstrasiya" sahəsindən seçilir.
+// Xəbər, məqalə və podcast illüstrasiyaları: Harbor rənglərində, koddan çəkilir. Mövzu paneldə "İllüstrasiya" sahəsindən seçilir.
 window.HarborSekil = (() => {
   const P = [
     { sky: ['#F7D9E2', '#F2B9CB'], sun: '#FFF4EE', main: '#1D2733', alt: '#D97C99', soft: '#FFFFFF', wave: ['#D97C99', '#B95A7A', '#1D2733'] },
@@ -29,6 +29,16 @@ window.HarborSekil = (() => {
     sened: (c) => `<path d="M242 62H348L392 106V262H242Z" fill="${c.soft}"/><path d="M348 62V106H392Z" fill="${c.alt}"/>` + line('M268 132H340M268 160H362M268 188H322', c.main, 8) + `<circle cx="382" cy="212" r="34" fill="${c.sun}" stroke="${c.main}" stroke-width="10"/>` + line('M407 237L434 264', c.main, 13),
     azadliq: (c) => `<path d="M318 190Q268 176 238 104Q300 108 334 156Q352 96 412 70Q414 146 366 184Q392 186 420 174Q404 222 344 226Q300 230 262 252Q282 214 318 190Z" fill="${c.soft}"/><path d="M334 156Q352 96 412 70Q414 146 366 184Q346 176 334 156Z" fill="${c.alt}"/><circle cx="392" cy="188" r="4" fill="${c.main}"/>`,
     mehdudiyyet: (c) => `<path d="M284 160V126A36 36 0 0 1 356 126V160" fill="none" stroke="${c.main}" stroke-width="16"/><rect x="254" y="156" width="132" height="104" rx="14" fill="${c.alt}"/><circle cx="320" cy="198" r="14" fill="${c.soft}"/><path d="M313 204H327L332 236H308Z" fill="${c.soft}"/>`,
+    kofta: (c) => `<path d="M270 78L212 112L236 162L262 148V262H378V148L404 162L428 112L370 78Q352 108 320 108Q288 108 270 78Z" fill="${c.soft}"/><path d="M270 78Q288 108 320 108Q352 108 370 78L354 70Q342 90 320 90Q298 90 286 70Z" fill="${c.alt}"/>` + line('M262 178H378M262 206H378', c.alt, 9),
+    soz: (c) => `<path d="M226 78H362Q380 78 380 96V166Q380 184 362 184H286L250 214V184H226Q208 184 208 166V96Q208 78 226 78Z" fill="${c.main}"/><path d="M300 132H420Q436 132 436 148V208Q436 224 420 224H408V252L376 224H300Q284 224 284 208V148Q284 132 300 132Z" fill="${c.alt}"/>
+      <circle cx="328" cy="178" r="8" fill="${c.soft}"/><circle cx="360" cy="178" r="8" fill="${c.soft}"/><circle cx="392" cy="178" r="8" fill="${c.soft}"/>`,
+    is: (c) => `<path d="M282 120V98Q282 84 296 84H344Q358 84 358 98V120" fill="none" stroke="${c.main}" stroke-width="13"/><rect x="212" y="118" width="216" height="142" rx="16" fill="${c.alt}"/><path d="M212 134Q212 118 228 118H412Q428 118 428 134V172Q320 214 212 172Z" fill="${c.main}"/><rect x="302" y="176" width="36" height="30" rx="6" fill="${c.soft}"/>`,
+    destek: (c) => `<circle cx="248" cy="128" r="24" fill="${c.main}"/><circle cx="320" cy="104" r="26" fill="${c.alt}"/><circle cx="392" cy="128" r="24" fill="${c.soft}"/>
+      <path d="M208 262Q208 164 248 164Q288 164 288 262Z" fill="${c.main}"/><path d="M352 262Q352 164 392 164Q432 164 432 262Z" fill="${c.soft}"/><path d="M276 262Q276 142 320 142Q364 142 364 262Z" fill="${c.alt}"/>`,
+    mikrofon: (c) => `<rect x="286" y="62" width="68" height="118" rx="34" fill="${c.alt}"/>` + line('M302 98H338M302 122H338', c.soft, 7) + line('M260 142V150A60 60 0 0 0 380 150V142M320 212V250M284 252H356', c.main, 11) + line('M222 112Q206 144 222 176M418 112Q434 144 418 176', c.soft, 8),
+    ayna: (c) => `<ellipse cx="320" cy="140" rx="70" ry="84" fill="${c.main}"/><ellipse cx="320" cy="140" rx="55" ry="69" fill="${c.soft}"/><path d="M320 178C320 178 284 156 284 132C284 118 295 110 305 110C312 110 318 115 320 121C322 115 328 110 335 110C345 110 356 118 356 132C356 156 320 178 320 178Z" fill="${c.alt}"/><rect x="309" y="222" width="22" height="48" rx="10" fill="${c.main}"/>`,
+    gul: (c) => line('M320 170V268', c.main, 9) + `<path d="M320 238Q276 238 266 202Q306 200 320 238ZM320 222Q364 222 374 186Q334 184 320 222Z" fill="${c.main}"/>`
+      + [0, 72, 144, 216, 288].map((r) => `<ellipse cx="320" cy="94" rx="25" ry="36" fill="${c.alt}" transform="rotate(${r} 320 128)"/>`).join('') + `<circle cx="320" cy="128" r="21" fill="${c.soft}"/>`,
   };
 
   const hash = (s) => { let n = 7; for (const ch of String(s)) n = (n * 31 + ch.codePointAt(0)) >>> 0; return n; };
@@ -42,9 +52,10 @@ window.HarborSekil = (() => {
   }
 
   let uid = 0;
-  function draw(motif, seed) {
+  const COLORS = { cehrayi: 0, mavi: 1, tund: 2, saftali: 3 };
+  function draw(motif, seed, color) {
     const n = hash(seed);
-    const c = P[n % P.length];
+    const c = P[COLORS[color] ?? n % P.length];
     const id = 'sk' + (uid += 1);
     const sx = 90 + (n >> 4) % 460;
     return `<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">

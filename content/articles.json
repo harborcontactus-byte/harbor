@@ -16,7 +16,8 @@
       "tr": {
         "title": "Binder seçerken nelere dikkat etmeli?",
         "desc": "Doğru beden ve malzeme seçimi, solunum ve cilt sağlığı için temel öneriler."
-      }
+      },
+      "art": "kofta"
     },
     {
       "date": "2026-09-05",
@@ -34,7 +35,8 @@
       "tr": {
         "title": "Kimlik belgelerinde ad değişikliği: adım adım",
         "desc": "Sürecin aşamaları ve sık karşılaşılan zorluklar hakkında kısa rehber."
-      }
+      },
+      "art": "sened"
     },
     {
       "date": "2026-08-28",
@@ -52,7 +54,8 @@
       "tr": {
         "title": "Aileme nasıl açıldım",
         "desc": "Topluluktan birinin kişisel deneyimi ve bu süreçte öğrendikleri."
-      }
+      },
+      "art": "soz"
     },
     {
       "date": "2026-08-19",
@@ -70,7 +73,8 @@
       "tr": {
         "title": "Vücut bandı kullanımı: güvenlik önerileri",
         "desc": "Hassas cilde sahip kişiler için alternatif yöntemler ve önlemler."
-      }
+      },
+      "art": "saglamliq"
     },
     {
       "date": "2026-08-10",
@@ -88,7 +92,8 @@
       "tr": {
         "title": "İş yerinde ayrımcılıkla karşılaşınca ne yapmalı?",
         "desc": "Hukuki yollar ve destek kuruluşlarının listesi."
-      }
+      },
+      "art": "is"
     },
     {
       "date": "2026-08-02",
@@ -106,7 +111,8 @@
       "tr": {
         "title": "Geçiş sürecinde destek bulmak",
         "desc": "Topluluktan birinin kendi ağını nasıl kurduğu hakkında."
-      }
+      },
+      "art": "destek"
     }
   ]
 }
