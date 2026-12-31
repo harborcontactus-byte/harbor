@@ -52,6 +52,7 @@
       };
     } catch { return say('Açılmadı. Faylı və parolu yoxla.'); }
     $('pass').value = '';
+    last = Date.now();
     $('open').hidden = $('create').hidden = true;
     $('box').hidden = false;
     load();
@@ -96,6 +97,17 @@
     el.append(dl, del);
     return el;
   }
+
+  // 5 dəqiqə hərəkətsizlikdən sonra qutu kilidlənir
+  const IDLE = 5 * 60 * 1000;
+  let last = Date.now();
+  ['pointerdown', 'pointermove', 'keydown', 'scroll'].forEach((t) =>
+    addEventListener(t, () => { if (Date.now() - last < IDLE) last = Date.now(); }, { passive: true, capture: true }));
+  const lockIfIdle = () => {
+    if (session && Date.now() - last >= IDLE) { $('box').hidden = true; location.reload(); }
+  };
+  setInterval(lockIfIdle, 5000);
+  document.addEventListener('visibilitychange', lockIfIdle);
 
   $('refresh').addEventListener('click', load);
   $('lock').addEventListener('click', () => location.reload());
