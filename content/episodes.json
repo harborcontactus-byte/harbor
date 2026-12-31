@@ -4,25 +4,73 @@
       "num": "12",
       "title": "Ailəyə açılmaq: bir ananın hekayəsi",
       "desc": "Övladının tranzisiyasını dəstəkləyən bir ananın öz təcrübəsi.",
-      "dur": "34 dəq"
+      "dur": "34 dəq",
+      "en": {
+        "title": "Coming out to family: a mother’s story",
+        "desc": "The experience of a mother who supports her child’s transition."
+      },
+      "ru": {
+        "title": "Каминг-аут в семье: история одной матери",
+        "desc": "Опыт матери, которая поддерживает переход своего ребёнка."
+      },
+      "tr": {
+        "title": "Aileye açılmak: bir annenin hikâyesi",
+        "desc": "Çocuğunun geçiş sürecini destekleyen bir annenin deneyimi."
+      }
     },
     {
       "num": "11",
       "title": "Hüquqi dəyişiklik prosesi: bələdçi",
       "desc": "Hüquqşünasla söhbət: sənəd dəyişikliyi addım-addım.",
-      "dur": "41 dəq"
+      "dur": "41 dəq",
+      "en": {
+        "title": "The legal change process: a guide",
+        "desc": "A conversation with a lawyer: changing documents step by step."
+      },
+      "ru": {
+        "title": "Процесс юридических изменений: гид",
+        "desc": "Разговор с юристом: смена документов шаг за шагом."
+      },
+      "tr": {
+        "title": "Hukuki değişiklik süreci: rehber",
+        "desc": "Bir avukatla sohbet: adım adım belge değişikliği."
+      }
     },
     {
       "num": "10",
       "title": "Bədən və özünüqəbul",
       "desc": "Psixoloqla bədən dismorfiyası və özünüqəbul haqqında açıq söhbət.",
-      "dur": "29 dəq"
+      "dur": "29 dəq",
+      "en": {
+        "title": "Body and self-acceptance",
+        "desc": "An open conversation with a psychologist about body dysmorphia and self-acceptance."
+      },
+      "ru": {
+        "title": "Тело и принятие себя",
+        "desc": "Открытый разговор с психологом о дисморфии тела и принятии себя."
+      },
+      "tr": {
+        "title": "Beden ve kendini kabul",
+        "desc": "Bir psikologla beden dismorfisi ve kendini kabul üzerine açık bir sohbet."
+      }
     },
     {
       "num": "09",
       "title": "İcma qurmaq: Qafqazda təcrübə",
       "desc": "Fəallarla regionda dəstək şəbəkəsi qurmaq haqqında.",
-      "dur": "38 dəq"
+      "dur": "38 dəq",
+      "en": {
+        "title": "Building community: experience in the Caucasus",
+        "desc": "With activists on building a support network in the region."
+      },
+      "ru": {
+        "title": "Создание сообщества: опыт на Кавказе",
+        "desc": "С активистами о создании сети поддержки в регионе."
+      },
+      "tr": {
+        "title": "Topluluk kurmak: Kafkasya deneyimi",
+        "desc": "Aktivistlerle bölgede destek ağı kurmak üzerine."
+      }
     }
   ]
 }

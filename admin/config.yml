@@ -21,9 +21,10 @@ collections:
             name: "articles"
             widget: "list"
             label_singular: "Məqalə"
+            add_to_top: true
             summary: "{{title}} — {{date}}"
             fields:
-              - { label: "Tarix", name: "date", widget: "string", hint: "Məsələn: 15 Sen 2026" }
+              - { label: "Tarix", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
               - label: "Kateqoriya"
                 name: "tag"
                 widget: "select"
@@ -31,6 +32,94 @@ collections:
               - { label: "Başlıq", name: "title", widget: "string" }
               - { label: "Təsvir", name: "desc", widget: "text" }
               - { label: "Əsas mətn", name: "body", widget: "markdown" }
+              - label: "İngiliscə tərcümə"
+                name: "en"
+                widget: "object"
+                collapsed: true
+                required: false
+                hint: "Boş qalsa, saytda azərbaycanca mətn görünür"
+                fields:
+                  - { label: "Başlıq", name: "title", widget: "string", required: false }
+                  - { label: "Təsvir", name: "desc", widget: "text", required: false }
+                  - { label: "Əsas mətn", name: "body", widget: "markdown", required: false }
+              - label: "Rusca tərcümə"
+                name: "ru"
+                widget: "object"
+                collapsed: true
+                required: false
+                hint: "Boş qalsa, saytda azərbaycanca mətn görünür"
+                fields:
+                  - { label: "Başlıq", name: "title", widget: "string", required: false }
+                  - { label: "Təsvir", name: "desc", widget: "text", required: false }
+                  - { label: "Əsas mətn", name: "body", widget: "markdown", required: false }
+              - label: "Türkcə tərcümə"
+                name: "tr"
+                widget: "object"
+                collapsed: true
+                required: false
+                hint: "Boş qalsa, saytda azərbaycanca mətn görünür"
+                fields:
+                  - { label: "Başlıq", name: "title", widget: "string", required: false }
+                  - { label: "Təsvir", name: "desc", widget: "text", required: false }
+                  - { label: "Əsas mətn", name: "body", widget: "markdown", required: false }
+
+  - name: "news"
+    label: "Xəbərlər"
+    files:
+      - name: "news"
+        label: "Bütün xəbərlər"
+        file: "content/news.json"
+        fields:
+          - label: "Xəbərlər"
+            name: "news"
+            widget: "list"
+            label_singular: "Xəbər"
+            summary: "{{title}} — {{date}}"
+            add_to_top: true
+            required: false
+            fields:
+              - { label: "Tarix", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
+              - label: "Bölmə"
+                name: "region"
+                widget: "select"
+                options:
+                  - { label: "Qafqaz", value: "qafqaz" }
+                  - { label: "Dünya", value: "dünya" }
+              - { label: "Başlıq", name: "title", widget: "string" }
+              - { label: "Qısa təsvir", name: "desc", widget: "text" }
+              - { label: "Əsas mətn", name: "body", widget: "markdown", required: false }
+              - { label: "Mənbənin adı", name: "source", widget: "string", required: false }
+              - { label: "Mənbənin linki", name: "source_url", widget: "string", required: false, hint: "https:// ilə başlamalıdır" }
+              - label: "İngiliscə tərcümə"
+                name: "en"
+                widget: "object"
+                collapsed: true
+                required: false
+                hint: "Boş qalsa, saytda azərbaycanca mətn görünür"
+                fields:
+                  - { label: "Başlıq", name: "title", widget: "string", required: false }
+                  - { label: "Təsvir", name: "desc", widget: "text", required: false }
+                  - { label: "Əsas mətn", name: "body", widget: "markdown", required: false }
+              - label: "Rusca tərcümə"
+                name: "ru"
+                widget: "object"
+                collapsed: true
+                required: false
+                hint: "Boş qalsa, saytda azərbaycanca mətn görünür"
+                fields:
+                  - { label: "Başlıq", name: "title", widget: "string", required: false }
+                  - { label: "Təsvir", name: "desc", widget: "text", required: false }
+                  - { label: "Əsas mətn", name: "body", widget: "markdown", required: false }
+              - label: "Türkcə tərcümə"
+                name: "tr"
+                widget: "object"
+                collapsed: true
+                required: false
+                hint: "Boş qalsa, saytda azərbaycanca mətn görünür"
+                fields:
+                  - { label: "Başlıq", name: "title", widget: "string", required: false }
+                  - { label: "Təsvir", name: "desc", widget: "text", required: false }
+                  - { label: "Əsas mətn", name: "body", widget: "markdown", required: false }
 
   - name: "podcast"
     label: "Podcast"
@@ -43,6 +132,7 @@ collections:
             name: "episodes"
             widget: "list"
             label_singular: "Bölüm"
+            add_to_top: true
             summary: "Bölüm {{num}} — {{title}}"
             fields:
               - { label: "Bölüm nömrəsi", name: "num", widget: "string", hint: "Məsələn: 13" }
@@ -50,6 +140,34 @@ collections:
               - { label: "Təsvir", name: "desc", widget: "text" }
               - { label: "Müddət", name: "dur", widget: "string", hint: "Məsələn: 30 dəq" }
               - { label: "Səs faylı (mp3)", name: "audio", widget: "file", required: false, media_folder: "/audio", public_folder: "/audio", hint: "Boş qalsa, dinləmə düyməsi aktiv olmur" }
+              - { label: "Tarix", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, required: false, hint: "Zolaqda sıralama üçün" }
+              - label: "İngiliscə tərcümə"
+                name: "en"
+                widget: "object"
+                collapsed: true
+                required: false
+                hint: "Boş qalsa, saytda azərbaycanca mətn görünür"
+                fields:
+                  - { label: "Başlıq", name: "title", widget: "string", required: false }
+                  - { label: "Təsvir", name: "desc", widget: "text", required: false }
+              - label: "Rusca tərcümə"
+                name: "ru"
+                widget: "object"
+                collapsed: true
+                required: false
+                hint: "Boş qalsa, saytda azərbaycanca mətn görünür"
+                fields:
+                  - { label: "Başlıq", name: "title", widget: "string", required: false }
+                  - { label: "Təsvir", name: "desc", widget: "text", required: false }
+              - label: "Türkcə tərcümə"
+                name: "tr"
+                widget: "object"
+                collapsed: true
+                required: false
+                hint: "Boş qalsa, saytda azərbaycanca mətn görünür"
+                fields:
+                  - { label: "Başlıq", name: "title", widget: "string", required: false }
+                  - { label: "Təsvir", name: "desc", widget: "text", required: false }
 
   - name: "settings"
     label: "Sayt ayarları"
@@ -59,6 +177,9 @@ collections:
         file: "content/site.json"
         fields:
           - { label: "Banner mətni", name: "banner", widget: "string", required: false, hint: "Boş qalsa, banner gizlənir" }
+          - { label: "Banner: ingiliscə", name: "banner_en", widget: "string", required: false, hint: "Boş qalsa, azərbaycanca banner görünür" }
+          - { label: "Banner: rusca", name: "banner_ru", widget: "string", required: false, hint: "Boş qalsa, azərbaycanca banner görünür" }
+          - { label: "Banner: türkcə", name: "banner_tr", widget: "string", required: false, hint: "Boş qalsa, azərbaycanca banner görünür" }
           - { label: "Göndərilmiş əşya sayı", name: "stat_items", widget: "string", required: false, hint: "Boş qalsa, saytda görünmür" }
           - { label: "Məqalə sayı", name: "stat_articles", widget: "string", required: false, hint: "Boş qalsa, saytda görünmür" }
           - { label: "İanə sponsoru sayı", name: "stat_donors", widget: "string", required: false, hint: "Boş qalsa, saytda görünmür" }

@@ -1,40 +1,112 @@
 {
   "articles": [
     {
-      "date": "12 Sen 2026",
+      "date": "2026-09-12",
       "tag": "sağlamlıq",
       "title": "Binder seçərkən nələrə diqqət etməli?",
-      "desc": "Doğru ölçü və materialın seçilməsi, tənəffüs və dəri sağlamlığı üçün əsas tövsiyələr."
+      "desc": "Doğru ölçü və materialın seçilməsi, tənəffüs və dəri sağlamlığı üçün əsas tövsiyələr.",
+      "en": {
+        "title": "What to look for when choosing a binder",
+        "desc": "Choosing the right size and material: key advice for breathing and skin health."
+      },
+      "ru": {
+        "title": "На что обратить внимание при выборе биндера",
+        "desc": "Как выбрать размер и материал: основные советы для здоровья дыхания и кожи."
+      },
+      "tr": {
+        "title": "Binder seçerken nelere dikkat etmeli?",
+        "desc": "Doğru beden ve malzeme seçimi, solunum ve cilt sağlığı için temel öneriler."
+      }
     },
     {
-      "date": "05 Sen 2026",
+      "date": "2026-09-05",
       "tag": "hüquq",
       "title": "Şəxsiyyət sənədlərində ad dəyişikliyi: addım-addım",
-      "desc": "Prosesin mərhələləri və tez-tez qarşılaşılan çətinliklər haqqında qısa bələdçi."
+      "desc": "Prosesin mərhələləri və tez-tez qarşılaşılan çətinliklər haqqında qısa bələdçi.",
+      "en": {
+        "title": "Changing your name on identity documents: step by step",
+        "desc": "A short guide to the stages of the process and common difficulties."
+      },
+      "ru": {
+        "title": "Смена имени в документах: шаг за шагом",
+        "desc": "Краткий гид по этапам процесса и частым трудностям."
+      },
+      "tr": {
+        "title": "Kimlik belgelerinde ad değişikliği: adım adım",
+        "desc": "Sürecin aşamaları ve sık karşılaşılan zorluklar hakkında kısa rehber."
+      }
     },
     {
-      "date": "28 Avq 2026",
+      "date": "2026-08-28",
       "tag": "hekayə",
       "title": "Ailəmə necə açıldım",
-      "desc": "İcma üzvlərindən birinin şəxsi təcrübəsi və bu prosesdə öyrəndikləri."
+      "desc": "İcma üzvlərindən birinin şəxsi təcrübəsi və bu prosesdə öyrəndikləri.",
+      "en": {
+        "title": "How I came out to my family",
+        "desc": "A community member's personal experience and what they learned along the way."
+      },
+      "ru": {
+        "title": "Мой каминг-аут перед семьёй",
+        "desc": "Личный опыт человека из сообщества и уроки этого пути."
+      },
+      "tr": {
+        "title": "Aileme nasıl açıldım",
+        "desc": "Topluluktan birinin kişisel deneyimi ve bu süreçte öğrendikleri."
+      }
     },
     {
-      "date": "19 Avq 2026",
+      "date": "2026-08-19",
       "tag": "sağlamlıq",
       "title": "Body tape istifadəsi: təhlükəsizlik tövsiyələri",
-      "desc": "Dəri həssaslığı olan insanlar üçün alternativ üsullar və ehtiyat tədbirləri."
+      "desc": "Dəri həssaslığı olan insanlar üçün alternativ üsullar və ehtiyat tədbirləri.",
+      "en": {
+        "title": "Using body tape: safety advice",
+        "desc": "Alternative methods and precautions for people with sensitive skin."
+      },
+      "ru": {
+        "title": "Использование тейпа для тела: советы по безопасности",
+        "desc": "Альтернативные способы и меры предосторожности для людей с чувствительной кожей."
+      },
+      "tr": {
+        "title": "Vücut bandı kullanımı: güvenlik önerileri",
+        "desc": "Hassas cilde sahip kişiler için alternatif yöntemler ve önlemler."
+      }
     },
     {
-      "date": "10 Avq 2026",
+      "date": "2026-08-10",
       "tag": "hüquq",
       "title": "İş yerində ayrı-seçkiliklə üzləşəndə nə etməli?",
-      "desc": "Hüquqi yollar və dəstək təşkilatlarının siyahısı."
+      "desc": "Hüquqi yollar və dəstək təşkilatlarının siyahısı.",
+      "en": {
+        "title": "What to do if you face discrimination at work",
+        "desc": "Legal options and a list of support organizations."
+      },
+      "ru": {
+        "title": "Что делать при дискриминации на работе",
+        "desc": "Правовые возможности и список организаций поддержки."
+      },
+      "tr": {
+        "title": "İş yerinde ayrımcılıkla karşılaşınca ne yapmalı?",
+        "desc": "Hukuki yollar ve destek kuruluşlarının listesi."
+      }
     },
     {
-      "date": "02 Avq 2026",
+      "date": "2026-08-02",
       "tag": "hekayə",
       "title": "Tranzisiya prosesində dəstək tapmaq",
-      "desc": "Bir icma üzvünün öz şəbəkəsini necə qurduğu haqqında."
+      "desc": "Bir icma üzvünün öz şəbəkəsini necə qurduğu haqqında.",
+      "en": {
+        "title": "Finding support during transition",
+        "desc": "How one community member built their own network."
+      },
+      "ru": {
+        "title": "Как найти поддержку во время перехода",
+        "desc": "О том, как человек из сообщества создал свою сеть поддержки."
+      },
+      "tr": {
+        "title": "Geçiş sürecinde destek bulmak",
+        "desc": "Topluluktan birinin kendi ağını nasıl kurduğu hakkında."
+      }
     }
   ]
 }

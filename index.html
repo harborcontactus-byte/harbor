@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Harbor</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAzMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiByeD0iNiIgZmlsbD0iIzFEMjczMyIvPjxjaXJjbGUgY3g9IjE1IiBjeT0iMTUiIHI9IjEyLjUiIHN0cm9rZT0iIzZFQzZFOCIgc3Ryb2tlLXdpZHRoPSIxLjQiIG9wYWNpdHk9IjAuNTUiLz48cGF0aCBkPSJNNi41IDE4LjVDOSAyMC43IDEyIDIxLjggMTUgMjEuOEMxOCAyMS44IDIxIDIwLjcgMjMuNSAxOC41IiBzdHJva2U9IiNBOURFRjAiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMTUgNi41VjE3LjUiIHN0cm9rZT0iI0Q5N0M5OSIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNSA2LjVMMTguNiA4LjYiIHN0cm9rZT0iI0Q5N0M5OSIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE1IiBjeT0iMTcuNiIgcj0iMi4xIiBmaWxsPSIjRjZGNEYwIi8+PC9zdmc+">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <script src="js/marked.min.js"></script>
 <script src="js/sifre.js"></script>
+<script src="js/dil.js"></script>
 <style>
   :root{
     --ink:#1D2733;
@@ -63,6 +63,32 @@
   }
   .announce-bar.hidden{ display:none; }
 
+  /* ---- hərəkətli başlıq zolağı ---- */
+  .ticker{ display:flex; align-items:stretch; background:var(--accent-soft); color:var(--ink); border-bottom:1px solid var(--line-dark); }
+  .ticker.off{ display:none; }
+  .ticker-pause{
+    flex-shrink:0; width:44px; min-height:44px; border:none; cursor:pointer;
+    background:var(--accent); color:var(--ink); display:flex; align-items:center; justify-content:center;
+  }
+  .ticker-pause:hover{ background:var(--accent-soft); }
+  .ticker-view{ flex:1; min-width:0; overflow:hidden; }
+  .ticker-track{ display:flex; width:max-content; animation:ticker var(--dur, 40s) linear infinite; }
+  .ticker-group{ display:flex; flex-shrink:0; align-items:center; margin:0; padding:0; list-style:none; }
+  .ticker-item{
+    display:flex; align-items:center; gap:10px; min-height:44px; padding:0 28px;
+    background:none; border:none; cursor:pointer; color:var(--ink); font-size:0.92rem; font-weight:500; white-space:nowrap;
+  }
+  .ticker-item:hover .ticker-title{ text-decoration:underline; text-underline-offset:3px; }
+  .ticker-item:focus-visible, .ticker-pause:focus-visible{ outline:2px solid var(--ink); outline-offset:-4px; }
+  .ticker-kind{ background:var(--ink); color:var(--paper); border-radius:999px; padding:2px 10px; font-size:0.76rem; font-weight:600; }
+  .ticker-view:hover .ticker-track, .ticker-view:focus-within .ticker-track, .ticker.paused .ticker-track{ animation-play-state:paused; }
+  @keyframes ticker{ to{ transform:translateX(-50%); } }
+  @media (prefers-reduced-motion:reduce){
+    .ticker-track{ animation:none; }
+    .ticker-view{ overflow-x:auto; }
+    .ticker-pause, .ticker-group[aria-hidden]{ display:none; }
+  }
+
   /* ---- top nav ---- */
   header.site{
     position:sticky; top:0; z-index:50;
@@ -108,12 +134,13 @@
     color:var(--accent-soft);
     letter-spacing:0.2px;
   }
-  nav.tabs{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+  nav.tabs{display:flex; align-items:center; gap:2px; margin-left:auto;}
   nav.tabs button{
     background:none; border:none; cursor:pointer;
     color:var(--paper-dim);
     font-size:0.92rem;
-    padding:8px 14px;
+    white-space:nowrap;
+    padding:8px 12px;
     border-radius:999px;
     transition:background 0.15s ease, color 0.15s ease;
   }
@@ -124,6 +151,13 @@
   .socials a{ color:var(--paper-dim); display:flex; opacity:0.85; transition:opacity 0.15s ease, color 0.15s ease; }
   .socials a:hover{ opacity:1; color:var(--accent-soft); }
   .socials svg{ width:17px; height:17px; }
+
+  .lang-select{
+    flex-shrink:0; margin-left:auto; background:var(--ink); color:var(--paper);
+    border:1px solid rgba(246,244,240,0.35); border-radius:999px; padding:7px 10px; font-size:0.85rem; cursor:pointer;
+  }
+  .lang-select:hover{ border-color:var(--accent-soft); }
+  .lang-select:focus-visible{ outline:2px solid var(--accent-soft); outline-offset:2px; }
 
   .menu-toggle{
     display:none; background:none; border:none; color:var(--paper);
@@ -242,6 +276,8 @@
   .article-detail .tag{ color:var(--berry); font-weight:600; text-transform:uppercase; font-size:0.78rem; letter-spacing:0.03em; }
   .article-detail .date{ color:var(--ink-soft); font-size:0.85rem; margin-left:10px; }
   .article-detail h1{ font-size:clamp(1.8rem, 4vw, 2.6rem); margin-top:10px; max-width:32ch; }
+  .lang-note{ font-size:0.88rem; color:var(--ink-soft); font-style:italic; margin-top:16px; }
+  .source-line{ font-size:0.9rem; color:var(--ink-soft); margin-top:24px; overflow-wrap:anywhere; }
   .article-body{ max-width:68ch; font-size:1.05rem; color:var(--ink); margin-top:24px; }
   .article-body p{ max-width:none; }
   .article-body h2{ font-size:1.4rem; margin-top:1.4em; }
@@ -358,6 +394,22 @@
   .exit-btn:hover{ background:var(--berry); transform:scale(1.05); }
   .exit-btn:focus-visible{ outline:2px solid var(--accent-soft); outline-offset:2px; }
 
+  @media (max-width: 1080px){
+    .nav-wrap{ padding:14px 20px; }
+    .menu-toggle{ display:flex; }
+    .lang-select{ order:1; }
+    .menu-toggle{ order:2; }
+    nav.tabs{
+      display:none; position:absolute; top:100%; left:0; right:0;
+      flex-direction:column; align-items:stretch; gap:2px;
+      background:var(--ink); border-bottom:1px solid var(--line);
+      padding:8px 20px 16px;
+    }
+    nav.tabs.open{ display:flex; }
+    nav.tabs button{ text-align:left; padding:10px 12px; }
+    .socials{ margin:10px 0 0; padding:14px 12px 0; border-left:none; border-top:1px solid var(--line); }
+  }
+
   @media (max-width: 780px){
     .hero{ grid-template-columns:1fr; }
     .name-story{ grid-template-columns:1fr; }
@@ -368,18 +420,6 @@
     .episode-meta{ grid-column:2; text-align:left; }
     .impact-cards{ grid-template-columns:1fr; gap:20px; }
     .latest-cards{ grid-template-columns:1fr; }
-
-    .nav-wrap{ padding:14px 20px; }
-    .menu-toggle{ display:flex; }
-    nav.tabs{
-      display:none; position:absolute; top:100%; left:0; right:0;
-      flex-direction:column; align-items:stretch; gap:2px;
-      background:var(--ink); border-bottom:1px solid var(--line);
-      padding:8px 20px 16px;
-    }
-    nav.tabs.open{ display:flex; }
-    nav.tabs button{ text-align:left; padding:10px 12px; }
-    .socials{ margin:10px 0 0; padding:14px 12px 0; border-left:none; border-top:1px solid var(--line); }
 
     .foot-grid{ flex-direction:column; gap:26px; }
   }
@@ -418,6 +458,7 @@
     <nav class="tabs" id="navTabs">
       <button data-page="home" class="active">Ana səhifə</button>
       <button data-page="articles">Məqalələr</button>
+      <button data-page="news">Xəbərlər</button>
       <button data-page="podcast">Podcast</button>
       <button data-page="donate">Dəstək ol</button>
       <button data-page="resources">Ehtiyaclar</button>
@@ -431,8 +472,20 @@
         </a>
       </div>
     </nav>
+
+    <select class="lang-select" id="langSelect" aria-label="Dil">
+      <option value="az" lang="az">Azərbaycanca</option>
+      <option value="en" lang="en">English</option>
+      <option value="ru" lang="ru">Русский</option>
+      <option value="tr" lang="tr">Türkçe</option>
+    </select>
   </div>
 </header>
+
+<div class="ticker" id="ticker" role="region" aria-label="Son yeniliklər" hidden>
+  <button type="button" class="ticker-pause" id="tickerPause"></button>
+  <div class="ticker-view"><div class="ticker-track" id="tickerTrack"></div></div>
+</div>
 
 <main>
 
@@ -521,7 +574,7 @@
   <section class="page" id="page-articles">
     <div class="section-head">
       <h2>Məqalələr &amp; Bloq</h2>
-      <div class="filter-row">
+      <div class="filter-row" id="article-filter">
         <button class="chip active" data-tag="hamısı">Hamısı</button>
         <button class="chip" data-tag="sağlamlıq">Sağlamlıq</button>
         <button class="chip" data-tag="hüquq">Hüquq</button>
@@ -531,13 +584,28 @@
     <div class="article-list" id="article-list"></div>
   </section>
 
-  <!-- ARTICLE DETAIL -->
+  <!-- NEWS -->
+  <section class="page" id="page-news">
+    <div class="section-head">
+      <h2>Xəbərlər</h2>
+      <div class="filter-row" id="news-filter">
+        <button class="chip active" data-region="">Hamısı</button>
+        <button class="chip" data-region="qafqaz">Qafqaz</button>
+        <button class="chip" data-region="dünya">Dünya</button>
+      </div>
+    </div>
+    <div class="article-list" id="news-list"></div>
+  </section>
+
+  <!-- ARTICLE / NEWS DETAIL -->
   <section class="page" id="page-article-detail">
-    <button class="back-link" onclick="goPage('articles')">← Məqalələrə qayıt</button>
+    <button class="back-link" id="detail-back"></button>
     <div class="article-detail">
       <div><span class="tag" id="detail-tag"></span><span class="date" id="detail-date"></span></div>
       <h1 id="detail-title"></h1>
+      <p class="lang-note" id="detail-note" hidden></p>
       <div class="article-body" id="detail-body"></div>
+      <p class="source-line" id="detail-source" hidden></p>
     </div>
   </section>
 
@@ -590,17 +658,17 @@
           <span class="item-chip">Gigiyena vasitələri</span>
           <span class="item-chip">Digər</span>
         </div>
-        <form method="post" data-secure="Kömək istəyir" data-confirm="req-confirm">
+        <form method="post" data-secure="Kömək istəyir" data-confirm="req-confirm" data-ok="Qəbul olundu. Komanda tezliklə səninlə əlaqə saxlayacaq.">
           <fieldset disabled>
           <div>
             <label>Nəyə ehtiyacın var?</label>
             <select name="Ehtiyac" required>
               <option value="">Seç...</option>
-              <option>Binder</option>
-              <option>Body tape</option>
-              <option>Packer</option>
-              <option>Gigiyena vasitələri</option>
-              <option>Digər</option>
+              <option value="Binder">Binder</option>
+              <option value="Body tape">Body tape</option>
+              <option value="Packer">Packer</option>
+              <option value="Gigiyena vasitələri">Gigiyena vasitələri</option>
+              <option value="Digər">Digər</option>
             </select>
           </div>
           <div>
@@ -613,7 +681,7 @@
           </div>
           <button type="submit" class="btn primary" style="align-self:flex-start;">Göndər</button>
           </fieldset>
-          <div class="confirm" id="req-confirm">Qəbul olundu. Komanda tezliklə səninlə əlaqə saxlayacaq.</div>
+          <div class="confirm" id="req-confirm" role="status"></div>
         </form>
       </div>
 
@@ -625,15 +693,15 @@
           <span class="item-chip">Pulla dəstək</span>
           <span class="item-chip">Çatdırılmada köməkçi oluram</span>
         </div>
-        <form method="post" data-secure="Kömək etmək istəyir" data-confirm="help-confirm">
+        <form method="post" data-secure="Kömək etmək istəyir" data-confirm="help-confirm" data-ok="Təşəkkürlər. Tezliklə səninlə əlaqə saxlanılacaq.">
           <fieldset disabled>
           <div>
             <label>Necə kömək etmək istəyirsən?</label>
             <select name="Kömək növü" required>
               <option value="">Seç...</option>
-              <option>Əşya bağışlayacam</option>
-              <option>Pulla dəstək olacam</option>
-              <option>Çatdırılmada köməkçi olacam</option>
+              <option value="Əşya bağışlayacam">Əşya bağışlayacam</option>
+              <option value="Pulla dəstək olacam">Pulla dəstək olacam</option>
+              <option value="Çatdırılmada köməkçi olacam">Çatdırılmada köməkçi olacam</option>
             </select>
           </div>
           <div>
@@ -642,7 +710,7 @@
           </div>
           <button type="submit" class="btn primary" style="align-self:flex-start;">Göndər</button>
           </fieldset>
-          <div class="confirm" id="help-confirm">Təşəkkürlər. Tezliklə səninlə əlaqə saxlanılacaq.</div>
+          <div class="confirm" id="help-confirm" role="status"></div>
         </form>
       </div>
     </div>
@@ -679,6 +747,7 @@
     <div class="foot-links">
       <span>Səhifələr</span>
       <button onclick="goPage('articles')">Məqalələr</button>
+      <button onclick="goPage('news')">Xəbərlər</button>
       <button onclick="goPage('resources')">Ehtiyaclar</button>
       <button onclick="goPage('donate')">Dəstək ol</button>
       <button onclick="goPage('contact')">Əlaqə</button>
@@ -704,16 +773,24 @@
 </button>
 
 <script>
+  // ---- languages (bax: js/dil.js) ----
+  const D = HarborDil;
+  const t = D.t;
+  D.scan(document.body);
+  D.apply();
+
   // ---- announcement bar ----
   document.getElementById('announceClose').addEventListener('click', ()=>{
     document.getElementById('announceBar').classList.add('hidden');
   });
 
   // ---- site settings (loaded from content/site.json, editable via /admin) ----
-  function applySettings(site){
+  let site = null;
+  function applySettings(){
+    if(!site) return;
     const val = k => String(site[k] == null ? '' : site[k]).trim();
 
-    document.getElementById('announceText').textContent = val('banner');
+    document.getElementById('announceText').textContent = (D.lang !== 'az' && val('banner_' + D.lang)) || val('banner');
     document.getElementById('announceBar').hidden = !val('banner');
 
     document.querySelectorAll('[data-stat]').forEach(el=>{
@@ -744,7 +821,7 @@
 
   fetch('content/site.json')
     .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
-    .then(applySettings)
+    .then(data => { site = data; applySettings(); })
     .catch(err => console.error('site.json yüklənmədi:', err));
 
   // ---- quick exit ----
@@ -774,6 +851,7 @@
     if(navBtn) navBtn.classList.add('active');
     navTabs.classList.remove('open');
     menuToggle.setAttribute('aria-expanded', 'false');
+    document.getElementById('ticker').classList.toggle('off', id !== 'home');
     window.scrollTo({top:0, behavior:'smooth'});
   }
 
@@ -786,154 +864,237 @@
     window.scrollTo({ top, behavior: calm ? 'auto' : 'smooth' });
   }
 
-  // ---- article detail ----
-  function openArticle(a){
-    document.getElementById('detail-tag').textContent = a.tag || '';
-    document.getElementById('detail-date').textContent = a.date ? ' · ' + a.date : '';
-    document.getElementById('detail-title').textContent = a.title || '';
-    const bodyEl = document.getElementById('detail-body');
-    if(a.body && a.body.trim() !== ''){
-      bodyEl.innerHTML = (typeof marked !== 'undefined') ? marked.parse(a.body) : a.body;
-    } else {
-      bodyEl.innerHTML = '<p>' + (a.desc || '') + '</p>';
-    }
-    goPage('article-detail', 'articles');
+  // ---- content (content/*.json, editable via /admin) ----
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const newest = list => (list || []).filter(x => x && x.title).slice().sort((a,b)=> D.dateKey(b.date) - D.dateKey(a.date));
+  const muted = az => `<p style="color:var(--ink-soft);">${esc(t(az))}</p>`;
+  const REGIONS = { 'qafqaz': 'Qafqaz', 'dünya': 'Dünya' };
+  const data = { articles: null, news: null, episodes: null }; // null: yüklənir, 'error': alınmadı
+  let articleTag = 'hamısı';
+  let newsRegion = '';
+  let opened = null;
+
+  const labelOf = item => item.region ? t(REGIONS[item.region] || item.region) : t(item.tag || '');
+
+  // ---- article / news detail ----
+  function openItem(item, kind){
+    opened = { item, kind };
+    renderDetail();
+    goPage('article-detail', kind);
   }
+  function renderDetail(){
+    if(!opened) return;
+    const { item, kind } = opened;
+    const $ = id => document.getElementById('detail-' + id);
+    $('back').textContent = t(kind === 'news' ? '← Xəbərlərə qayıt' : '← Məqalələrə qayıt');
+    $('back').onclick = ()=> goPage(kind);
+    $('tag').textContent = labelOf(item);
+    $('date').textContent = item.date ? ' · ' + D.formatDate(item.date) : '';
+    $('title').textContent = D.field(item, 'title');
+    const main = String(item.body || '').trim() ? 'body' : 'desc';
+    const translated = D.has(item, main);
+    $('note').hidden = translated;
+    $('note').textContent = t('Bu mətn hələlik yalnız azərbaycan dilindədir.');
+    $('body').lang = translated ? D.lang : 'az';
+    const text = D.field(item, main);
+    if(main === 'body' && typeof marked !== 'undefined') $('body').innerHTML = marked.parse(text);
+    else { const p = document.createElement('p'); p.textContent = text; $('body').replaceChildren(p); }
+    const url = String(item.source_url || '');
+    const src = String(item.source || '').trim();
+    $('source').hidden = !src && !url.startsWith('https://');
+    $('source').textContent = t('Mənbə:') + ' ';
+    if(url.startsWith('https://')){
+      const a = document.createElement('a');
+      a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = src || url;
+      $('source').append(a);
+    } else $('source').append(src);
+  }
+
   document.querySelectorAll('nav.tabs button').forEach(btn=>{
     btn.addEventListener('click', ()=> goPage(btn.dataset.page));
   });
 
-  // ---- articles data (loaded from content/articles.json, editable via /admin) ----
-  let articles = [];
-  let currentFilter = 'hamısı';
-
-  function renderArticles(filter){
-    currentFilter = filter;
-    const list = document.getElementById('article-list');
-    list.innerHTML = '';
-    if(articles.length === 0){
-      list.innerHTML = '<p style="color:var(--ink-soft);">Hələ məqalə yoxdur.</p>';
-      return;
-    }
-    articles.filter(a => filter==='hamısı' || a.tag===filter).forEach(a=>{
+  // ---- lists ----
+  function renderRows(elId, items, kind, emptyText, errorText){
+    const el = document.getElementById(elId);
+    if(items === null){ el.innerHTML = muted('Yüklənir...'); return; }
+    if(items === 'error'){ el.innerHTML = muted(errorText); return; }
+    if(!items.length){ el.innerHTML = muted(emptyText); return; }
+    el.replaceChildren(...items.map(item=>{
       const row = document.createElement('button');
       row.type = 'button';
       row.className = 'article-row';
-      row.innerHTML = `<div class="date">${a.date}</div>
-        <div><h3>${a.title}</h3><p>${a.desc}</p></div>
-        <div class="tag">${a.tag}</div>`;
-      row.addEventListener('click', ()=> openArticle(a));
-      list.appendChild(row);
-    });
+      row.innerHTML = `<div class="date">${esc(D.formatDate(item.date))}</div>
+        <div><h3>${esc(D.field(item,'title'))}</h3><p>${esc(D.field(item,'desc'))}</p></div>
+        <div class="tag">${esc(labelOf(item))}</div>`;
+      row.addEventListener('click', ()=> openItem(item, kind));
+      return row;
+    }));
   }
+  const pick = (list, test) => Array.isArray(list) ? list.filter(test) : list;
 
-  function renderLatestCards(list){
+  function renderArticles(){
+    renderRows('article-list', pick(data.articles, a => articleTag === 'hamısı' || a.tag === articleTag), 'articles', 'Hələ məqalə yoxdur.', 'Məqalələr yüklənə bilmədi.');
+  }
+  function renderNews(){
+    renderRows('news-list', pick(data.news, n => !newsRegion || n.region === newsRegion), 'news', 'Hələ xəbər yoxdur.', 'Xəbərlər yüklənə bilmədi.');
+  }
+  function renderLatestCards(){
     const el = document.getElementById('latest-cards');
-    if(!el) return;
-    el.innerHTML = '';
-    if(!list || list.length === 0){
-      el.innerHTML = '<p style="color:var(--ink-soft);">Hələ məqalə yoxdur.</p>';
+    if(!Array.isArray(data.articles) || !data.articles.length){
+      el.innerHTML = muted(data.articles === null ? 'Yüklənir...' : data.articles === 'error' ? 'Məqalələr yüklənə bilmədi.' : 'Hələ məqalə yoxdur.');
       return;
     }
-    list.slice(0,3).forEach(a=>{
+    el.replaceChildren(...data.articles.slice(0,3).map(a=>{
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'latest-card';
-      card.innerHTML = `<div><div class="tag">${a.tag}</div><h3>${a.title}</h3></div><div class="date">${a.date}</div>`;
-      card.addEventListener('click', ()=> openArticle(a));
-      el.appendChild(card);
-    });
+      card.innerHTML = `<div><div class="tag">${esc(labelOf(a))}</div><h3>${esc(D.field(a,'title'))}</h3></div><div class="date">${esc(D.formatDate(a.date))}</div>`;
+      card.addEventListener('click', ()=> openItem(a, 'articles'));
+      return card;
+    }));
   }
 
-  fetch('content/articles.json')
-    .then(r => r.json())
-    .then(data => {
-      articles = data.articles || [];
-      renderArticles(currentFilter);
-      renderLatestCards(articles);
-    })
-    .catch(() => {
-      document.getElementById('article-list').innerHTML = '<p style="color:var(--ink-soft);">Məqalələr yüklənə bilmədi.</p>';
-      document.getElementById('latest-cards').innerHTML = '<p style="color:var(--ink-soft);">Məqalələr yüklənə bilmədi.</p>';
-    });
+  function bindFilter(id, onPick){
+    const chips = document.querySelectorAll('#' + id + ' .chip');
+    chips.forEach(chip=> chip.addEventListener('click', ()=>{
+      chips.forEach(c=>{ c.classList.toggle('active', c === chip); c.setAttribute('aria-pressed', c === chip); });
+      onPick(chip.dataset);
+    }));
+  }
+  bindFilter('article-filter', d => { articleTag = d.tag; renderArticles(); });
+  bindFilter('news-filter', d => { newsRegion = d.region; renderNews(); });
 
-  document.querySelectorAll('.chip').forEach(chip=>{
-    chip.addEventListener('click', ()=>{
-      document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
-      chip.classList.add('active');
-      renderArticles(chip.dataset.tag);
-    });
+  // ---- ticker: ən yeni xəbər, məqalə və podcast başlıqları ----
+  const ticker = document.getElementById('ticker');
+  const tickerPause = document.getElementById('tickerPause');
+  function renderTicker(){
+    const take = (list, n, kind, label, open) => (Array.isArray(list) ? list : []).slice(0, n)
+      .map(item => ({ item, kind, label, open: open || (()=> openItem(item, kind)) }));
+    const items = [
+      ...take(data.news, 4, 'news', 'Xəbər'),
+      ...take(data.articles, 3, 'articles', 'Məqalə'),
+      ...take(pick(data.episodes, e => e.audio), 2, 'podcast', 'Podcast', ()=> goPage('podcast')),
+    ].sort((a,b)=> D.dateKey(b.item.date) - D.dateKey(a.item.date));
+    ticker.hidden = !items.length;
+    if(!items.length) return;
+
+    const group = ()=>{
+      const ul = document.createElement('ul');
+      ul.className = 'ticker-group';
+      items.forEach(x=>{
+        const li = document.createElement('li');
+        li.innerHTML = `<button type="button" class="ticker-item"><span class="ticker-kind">${esc(t(x.label))}</span><span class="ticker-title">${esc(D.field(x.item,'title'))}</span></button>`;
+        li.firstChild.addEventListener('click', x.open);
+        ul.append(li);
+      });
+      return ul;
+    };
+    const copy = g => { g.setAttribute('aria-hidden', 'true'); g.querySelectorAll('button').forEach(b=> b.tabIndex = -1); return g; };
+    const track = document.getElementById('tickerTrack');
+    const first = group();
+    track.replaceChildren(first);
+    // Zolaq fasiləsiz görünsün deyə başlıqlar ekran dolana qədər təkrarlanır
+    const width = first.getBoundingClientRect().width || 1200;
+    const repeat = Math.max(1, Math.ceil(window.innerWidth / width));
+    for(let i = 1; i < repeat * 2; i++) track.append(copy(group()));
+    track.style.setProperty('--dur', Math.round(width * repeat / 55) + 's');
+    updatePause();
+  }
+  function updatePause(){
+    const paused = ticker.classList.contains('paused');
+    tickerPause.innerHTML = paused
+      ? '<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5v11l9-5.500z"/></svg>'
+      : '<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2.500 1.500h3v11h-3zM8.500 1.500h3v11h-3z"/></svg>';
+    tickerPause.setAttribute('aria-label', t(paused ? 'Hərəkəti davam etdir' : 'Hərəkəti dayandır'));
+    tickerPause.title = tickerPause.getAttribute('aria-label');
+  }
+  tickerPause.addEventListener('click', ()=>{ ticker.classList.toggle('paused'); updatePause(); });
+  let lastWidth = window.innerWidth;
+  window.addEventListener('resize', ()=>{
+    if(window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    renderTicker();
   });
 
-  // ---- podcast episodes (loaded from content/episodes.json, editable via /admin) ----
+  // ---- podcast ----
   const player = new Audio();
   player.preload = 'none';
-  let playingBtn = null;
+  let playingSrc = null;
 
-  function setPlayIcon(btn, playing){
-    btn.textContent = playing ? '⏸' : '▶';
-    btn.setAttribute('aria-label', playing ? 'Dayandır' : 'Dinlə');
+  function updatePlayIcons(){
+    document.querySelectorAll('.episode-play').forEach(btn=>{
+      const on = btn.dataset.src && btn.dataset.src === playingSrc && !player.paused;
+      btn.textContent = on ? '⏸' : '▶';
+      btn.setAttribute('aria-label', t(on ? 'Dayandır' : 'Dinlə'));
+    });
   }
-  player.addEventListener('play', ()=> playingBtn && setPlayIcon(playingBtn, true));
-  player.addEventListener('pause', ()=> playingBtn && setPlayIcon(playingBtn, false));
+  player.addEventListener('play', updatePlayIcons);
+  player.addEventListener('pause', updatePlayIcons);
 
-  function toggleEpisode(btn, src){
-    if(playingBtn === btn && !player.paused){ player.pause(); return; }
-    if(playingBtn !== btn){
-      if(playingBtn) setPlayIcon(playingBtn, false);
-      playingBtn = btn;
-      player.src = src;
-    }
+  function toggleEpisode(src){
+    if(playingSrc === src && !player.paused){ player.pause(); return; }
+    if(playingSrc !== src){ playingSrc = src; player.src = src; }
     player.play().catch(err=>{
       if(err.name === 'AbortError') return;
-      setPlayIcon(btn, false);
-      playingBtn = null;
-      alert('Səsi açmaq mümkün olmadı.');
+      playingSrc = null;
+      updatePlayIcons();
+      alert(t('Səsi açmaq mümkün olmadı.'));
     });
   }
 
-  function renderEpisodes(episodes){
+  function renderEpisodes(){
     const list = document.getElementById('episode-list');
-    list.innerHTML = '';
-    if(!episodes || episodes.length === 0){
-      list.innerHTML = '<p style="color:var(--ink-soft);">Hələ bölüm yoxdur.</p>';
+    const eps = data.episodes;
+    if(!Array.isArray(eps) || !eps.length){
+      list.innerHTML = muted(eps === null ? 'Yüklənir...' : eps === 'error' ? 'Bölümlər yüklənə bilmədi.' : 'Hələ bölüm yoxdur.');
       return;
     }
-    episodes.forEach(e=>{
+    list.replaceChildren(...eps.map(e=>{
       const row = document.createElement('div');
       row.className = 'episode-row';
-      row.innerHTML = `<button class="episode-play" aria-label="Dinlə">▶</button>
-        <div><h3>${e.title}</h3><p>${e.desc}</p></div>
-        <div class="episode-meta">Bölüm ${e.num}<span class="dur">${e.dur}</span></div>`;
+      row.innerHTML = `<button class="episode-play">▶</button>
+        <div><h3>${esc(D.field(e,'title'))}</h3><p>${esc(D.field(e,'desc'))}</p></div>
+        <div class="episode-meta">${esc(t('Bölüm'))} ${esc(e.num)}<span class="dur">${esc(String(e.dur || '').replace('dəq', t('dəq')))}</span></div>`;
       const btn = row.querySelector('.episode-play');
       if(e.audio){
-        btn.addEventListener('click', ()=> toggleEpisode(btn, e.audio));
+        btn.dataset.src = e.audio;
+        btn.addEventListener('click', ()=> toggleEpisode(e.audio));
       } else {
         btn.disabled = true;
-        btn.title = 'Səs hələ əlavə olunmayıb';
+        btn.title = t('Səs hələ əlavə olunmayıb');
       }
-      list.appendChild(row);
-    });
+      return row;
+    }));
+    updatePlayIcons();
   }
 
-  fetch('content/episodes.json')
-    .then(r => r.json())
-    .then(data => renderEpisodes(data.episodes))
-    .catch(() => {
-      document.getElementById('episode-list').innerHTML = '<p style="color:var(--ink-soft);">Bölümlər yüklənə bilmədi.</p>';
-    });
+  // ---- load and render ----
+  function renderAll(){
+    renderArticles(); renderLatestCards(); renderNews(); renderEpisodes(); renderTicker(); renderDetail(); applySettings();
+  }
+  Promise.all(['articles', 'news', 'episodes'].map(name =>
+    fetch('content/' + name + '.json')
+      .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(json => { data[name] = newest(json[name]); })
+      .catch(err => { data[name] = 'error'; console.error(name + '.json yüklənmədi:', err); })
+  )).then(renderAll);
+
+  const langSelect = document.getElementById('langSelect');
+  langSelect.value = D.lang;
+  langSelect.addEventListener('change', ()=>{ D.set(langSelect.value); renderAll(); });
 
   // ---- help forms (brauzerdə şifrələnir, bax: js/sifre.js) ----
   function openForms(publicKey){
     document.querySelectorAll('form[data-secure]').forEach(form=>{
       const box = document.getElementById(form.dataset.confirm);
-      const okText = box.textContent;
+      const okText = form.dataset.ok;
       const fields = form.querySelector('fieldset');
       fields.disabled = false;
       form.addEventListener('submit', async (e)=>{
         e.preventDefault();
         if(fields.disabled) return;
-        const data = { 'Növ': form.dataset.secure, ...Object.fromEntries(new FormData(form)) };
+        const data = { 'Növ': form.dataset.secure, ...Object.fromEntries(new FormData(form)), 'Dil': D.lang };
         box.classList.remove('show');
         fields.disabled = true;
         try{
@@ -944,9 +1105,9 @@
           });
           if(res.status !== 201) throw new Error(res.status);
           form.reset();
-          box.textContent = okText;
+          box.textContent = t(okText);
         } catch(err){
-          box.textContent = 'Göndərmək alınmadı. Bir az sonra yenidən cəhd et və ya harbor.contactus@gmail.com ünvanına yaz.';
+          box.textContent = t('Göndərmək alınmadı. Bir az sonra yenidən cəhd et və ya harbor.contactus@gmail.com ünvanına yaz.');
         }
         fields.disabled = false;
         box.classList.add('show');
