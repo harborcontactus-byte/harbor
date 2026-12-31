@@ -1,7 +1,7 @@
 {
   "news": [
     {
-      "draft": true,
+      "draft": false,
       "date": "2026-12-28",
       "region": "dünya",
       "title": "BMT: LGBTİQ+ insanlara qarşı təqib hamı üçün təhlükədir",
@@ -26,7 +26,7 @@
       }
     },
     {
-      "draft": true,
+      "draft": false,
       "date": "2026-12-23",
       "region": "qafqaz",
       "title": "Azərbaycanda sığortalar tranzisiya ilə bağlı tibbi xidməti əhatə etmir",
@@ -51,7 +51,7 @@
       }
     },
     {
-      "draft": true,
+      "draft": false,
       "date": "2026-12-17",
       "region": "dünya",
       "title": "Polşada məhkəmə uşağın iki anasını tanıdı",
@@ -76,7 +76,7 @@
       }
     },
     {
-      "draft": true,
+      "draft": false,
       "date": "2026-12-10",
       "region": "qafqaz",
       "title": "\"201\": zorakılığı anonim bildirmək üçün yeni vasitə",
@@ -101,7 +101,7 @@
       }
     },
     {
-      "draft": true,
+      "draft": false,
       "date": "2026-12-08",
       "region": "dünya",
       "title": "Yaponiyada məhkəmə xaricdə bağlanmış nikahı tanıdı",
@@ -126,7 +126,7 @@
       }
     },
     {
-      "draft": true,
+      "draft": false,
       "date": "2026-11-24",
       "region": "qafqaz",
       "title": "Tbilisi Pride fəaliyyətini Brüsselə köçürdü",
