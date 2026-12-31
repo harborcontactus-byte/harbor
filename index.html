@@ -23,6 +23,7 @@
     --radius: 3px;
   }
   *{box-sizing:border-box;}
+  [hidden]{ display:none !important; }
   html{scroll-behavior:smooth;}
   body{
     margin:0;
@@ -250,6 +251,7 @@
     font-size:1rem; flex-shrink:0; border:none; cursor:pointer;
   }
   .episode-play:hover{ background:var(--ink-soft); }
+  .episode-play:disabled{ opacity:0.35; cursor:default; background:var(--ink); }
   .episode-row h3{ font-size:1.2rem; margin-bottom:4px; }
   .episode-row p{ font-size:0.92rem; color:var(--ink-soft); margin-bottom:0; }
   .episode-meta{ font-size:0.82rem; color:var(--berry); font-weight:600; white-space:nowrap; text-align:right; }
@@ -381,7 +383,7 @@
 <body>
 
 <div class="announce-bar" id="announceBar">
-  <span>Təcili köməyə ehtiyacın varsa, "Ehtiyaclar" bölməsi həmişə açıqdır.</span>
+  <span id="announceText">Təcili köməyə ehtiyacın varsa, "Ehtiyaclar" bölməsi həmişə açıqdır.</span>
   <button id="announceClose" aria-label="Bağla">✕</button>
 </div>
 
@@ -413,11 +415,11 @@
       <button data-page="donate">Dəstək ol</button>
       <button data-page="resources">Ehtiyaclar</button>
       <button data-page="contact">Əlaqə</button>
-      <div class="socials">
-        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+      <div class="socials" data-socials hidden>
+        <a data-social="instagram" hidden target="_blank" rel="noopener" aria-label="Instagram">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>
         </a>
-        <a href="https://t.me" target="_blank" rel="noopener" aria-label="Telegram">
+        <a data-social="telegram" hidden target="_blank" rel="noopener" aria-label="Telegram">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 3L2 10.5L9.5 13M21 3L14.5 21L9.5 13M21 3L9.5 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
@@ -439,28 +441,28 @@
         </div>
       </div>
       <div class="stats">
-        <div class="stat"><div class="num">128</div><div class="label">göndərilmiş ehtiyac əşyası</div></div>
-        <div class="stat"><div class="num">64</div><div class="label">dərc olunmuş məqalə</div></div>
-        <div class="stat"><div class="num">37</div><div class="label">aktiv iane sponsoru</div></div>
+        <div class="stat" hidden><div class="num" data-stat="stat_items"></div><div class="label">göndərilmiş ehtiyac əşyası</div></div>
+        <div class="stat" hidden><div class="num" data-stat="stat_articles"></div><div class="label">dərc olunmuş məqalə</div></div>
+        <div class="stat" hidden><div class="num" data-stat="stat_donors"></div><div class="label">aktiv iane sponsoru</div></div>
       </div>
     </div>
 
-    <div class="impact-block">
+    <div class="impact-block" id="impactBlock" hidden>
       <h2>Təsirimiz rəqəmlərdə</h2>
       <div class="impact-cards">
-        <div class="impact-card">
+        <div class="impact-card" hidden>
           <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 8L12 3L3 8V16L12 21L21 16V8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 8L12 13L21 8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 13V21" stroke="currentColor" stroke-width="1.6"/></svg></div>
-          <div class="num">128</div>
+          <div class="num" data-stat="stat_items"></div>
           <p class="label">göndərilmiş ehtiyac əşyası</p>
         </div>
-        <div class="impact-card">
+        <div class="impact-card" hidden>
           <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3H14L19 8V21H6V3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3V8H19" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12H16M9 15.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-          <div class="num">64</div>
+          <div class="num" data-stat="stat_articles"></div>
           <p class="label">dərc olunmuş məqalə və bölüm</p>
         </div>
-        <div class="impact-card">
+        <div class="impact-card" hidden>
           <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21C12 21 4 15.5 4 9.8C4 6.6 6.3 4.5 9 4.5C10.5 4.5 11.6 5.2 12 6.1C12.4 5.2 13.5 4.5 15 4.5C17.7 4.5 20 6.6 20 9.8C20 15.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
-          <div class="num">37</div>
+          <div class="num" data-stat="stat_donors"></div>
           <p class="label">aktiv iane sponsoru</p>
         </div>
       </div>
@@ -679,13 +681,13 @@
       <button onclick="goPage('contact')">Əlaqə</button>
     </div>
 
-    <div class="foot-socials">
+    <div class="foot-socials" data-socials hidden>
       <span>Bizi izlə</span>
       <div class="icons">
-        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+        <a data-social="instagram" hidden target="_blank" rel="noopener" aria-label="Instagram">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>
         </a>
-        <a href="https://t.me" target="_blank" rel="noopener" aria-label="Telegram">
+        <a data-social="telegram" hidden target="_blank" rel="noopener" aria-label="Telegram">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 3L2 10.5L9.5 13M21 3L14.5 21L9.5 13M21 3L9.5 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
@@ -703,6 +705,36 @@
   document.getElementById('announceClose').addEventListener('click', ()=>{
     document.getElementById('announceBar').classList.add('hidden');
   });
+
+  // ---- site settings (loaded from content/site.json, editable via /admin) ----
+  function applySettings(site){
+    const val = k => String(site[k] == null ? '' : site[k]).trim();
+
+    document.getElementById('announceText').textContent = val('banner');
+    document.getElementById('announceBar').hidden = !val('banner');
+
+    document.querySelectorAll('[data-stat]').forEach(el=>{
+      const v = val(el.dataset.stat);
+      el.textContent = v;
+      el.parentElement.hidden = !v;
+    });
+    document.getElementById('impactBlock').hidden = !document.querySelector('.impact-card:not([hidden])');
+
+    document.querySelectorAll('[data-social]').forEach(a=>{
+      const url = val(a.dataset.social);
+      const ok = url.startsWith('https://');
+      if(ok) a.href = url;
+      a.hidden = !ok;
+    });
+    document.querySelectorAll('[data-socials]').forEach(box=>{
+      box.hidden = !box.querySelector('a:not([hidden])');
+    });
+  }
+
+  fetch('content/site.json')
+    .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(applySettings)
+    .catch(err => console.error('site.json yüklənmədi:', err));
 
   // ---- quick exit ----
   function quickExit(){
@@ -814,6 +846,32 @@
   });
 
   // ---- podcast episodes (loaded from content/episodes.json, editable via /admin) ----
+  const player = new Audio();
+  player.preload = 'none';
+  let playingBtn = null;
+
+  function setPlayIcon(btn, playing){
+    btn.textContent = playing ? '⏸' : '▶';
+    btn.setAttribute('aria-label', playing ? 'Dayandır' : 'Dinlə');
+  }
+  player.addEventListener('play', ()=> playingBtn && setPlayIcon(playingBtn, true));
+  player.addEventListener('pause', ()=> playingBtn && setPlayIcon(playingBtn, false));
+
+  function toggleEpisode(btn, src){
+    if(playingBtn === btn && !player.paused){ player.pause(); return; }
+    if(playingBtn !== btn){
+      if(playingBtn) setPlayIcon(playingBtn, false);
+      playingBtn = btn;
+      player.src = src;
+    }
+    player.play().catch(err=>{
+      if(err.name === 'AbortError') return;
+      setPlayIcon(btn, false);
+      playingBtn = null;
+      alert('Səsi açmaq mümkün olmadı.');
+    });
+  }
+
   function renderEpisodes(episodes){
     const list = document.getElementById('episode-list');
     list.innerHTML = '';
@@ -827,6 +885,13 @@
       row.innerHTML = `<button class="episode-play" aria-label="Dinlə">▶</button>
         <div><h3>${e.title}</h3><p>${e.desc}</p></div>
         <div class="episode-meta">Bölüm ${e.num}<span class="dur">${e.dur}</span></div>`;
+      const btn = row.querySelector('.episode-play');
+      if(e.audio){
+        btn.addEventListener('click', ()=> toggleEpisode(btn, e.audio));
+      } else {
+        btn.disabled = true;
+        btn.title = 'Səs hələ əlavə olunmayıb';
+      }
       list.appendChild(row);
     });
   }

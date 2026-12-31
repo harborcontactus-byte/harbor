@@ -49,3 +49,18 @@ collections:
               - { label: "Başlıq", name: "title", widget: "string" }
               - { label: "Təsvir", name: "desc", widget: "text" }
               - { label: "Müddət", name: "dur", widget: "string", hint: "Məsələn: 30 dəq" }
+              - { label: "Səs faylı (mp3)", name: "audio", widget: "file", required: false, media_folder: "/audio", public_folder: "/audio", hint: "Boş qalsa, dinləmə düyməsi aktiv olmur" }
+
+  - name: "settings"
+    label: "Sayt ayarları"
+    files:
+      - name: "site"
+        label: "Banner, rəqəmlər, sosial linklər"
+        file: "content/site.json"
+        fields:
+          - { label: "Banner mətni", name: "banner", widget: "string", required: false, hint: "Boş qalsa, banner gizlənir" }
+          - { label: "Göndərilmiş əşya sayı", name: "stat_items", widget: "string", required: false, hint: "Boş qalsa, saytda görünmür" }
+          - { label: "Məqalə sayı", name: "stat_articles", widget: "string", required: false, hint: "Boş qalsa, saytda görünmür" }
+          - { label: "İanə sponsoru sayı", name: "stat_donors", widget: "string", required: false, hint: "Boş qalsa, saytda görünmür" }
+          - { label: "Instagram linki", name: "instagram", widget: "string", required: false, hint: "https:// ilə başlamalıdır. Boş qalsa, ikon gizlənir" }
+          - { label: "Telegram linki", name: "telegram", widget: "string", required: false, hint: "https:// ilə başlamalıdır. Boş qalsa, ikon gizlənir" }
