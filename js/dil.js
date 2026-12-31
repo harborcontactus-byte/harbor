@@ -20,8 +20,6 @@ window.HarborDil = (() => {
     ['Tez çıxış (Esc)', 'Quick exit (Esc)', 'Быстрый выход (Esc)', 'Hızlı çıkış (Esc)'],
     // hərəkətli zolaq
     ['Son yeniliklər', 'Latest updates', 'Последние обновления', 'Son yenilikler'],
-    ['Hərəkəti dayandır', 'Pause scrolling', 'Остановить прокрутку', 'Hareketi durdur'],
-    ['Hərəkəti davam etdir', 'Resume scrolling', 'Возобновить прокрутку', 'Hareketi sürdür'],
     ['Xəbər', 'News', 'Новость', 'Haber'],
     ['Məqalə', 'Article', 'Статья', 'Makale'],
     // ana səhifə

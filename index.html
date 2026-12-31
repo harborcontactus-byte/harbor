@@ -66,11 +66,6 @@
   /* ---- hərəkətli başlıq zolağı ---- */
   .ticker{ display:flex; align-items:stretch; background:var(--accent-soft); color:var(--ink); border-bottom:1px solid var(--line-dark); }
   .ticker.off{ display:none; }
-  .ticker-pause{
-    flex-shrink:0; width:44px; min-height:44px; border:none; cursor:pointer;
-    background:var(--accent); color:var(--ink); display:flex; align-items:center; justify-content:center;
-  }
-  .ticker-pause:hover{ background:var(--accent-soft); }
   .ticker-view{ flex:1; min-width:0; overflow:hidden; }
   .ticker-track{ display:flex; width:max-content; animation:ticker var(--dur, 40s) linear infinite; }
   .ticker-group{ display:flex; flex-shrink:0; align-items:center; margin:0; padding:0; list-style:none; }
@@ -79,14 +74,14 @@
     background:none; border:none; cursor:pointer; color:var(--ink); font-size:0.92rem; font-weight:500; white-space:nowrap;
   }
   .ticker-item:hover .ticker-title{ text-decoration:underline; text-underline-offset:3px; }
-  .ticker-item:focus-visible, .ticker-pause:focus-visible{ outline:2px solid var(--ink); outline-offset:-4px; }
+  .ticker-item:focus-visible{ outline:2px solid var(--ink); outline-offset:-4px; }
   .ticker-kind{ background:var(--ink); color:var(--paper); border-radius:999px; padding:2px 10px; font-size:0.76rem; font-weight:600; }
-  .ticker-view:hover .ticker-track, .ticker-view:focus-within .ticker-track, .ticker.paused .ticker-track{ animation-play-state:paused; }
+  .ticker-view:hover .ticker-track, .ticker-view:has(:focus-visible) .ticker-track, .ticker-view:active .ticker-track{ animation-play-state:paused; }
   @keyframes ticker{ to{ transform:translateX(-50%); } }
   @media (prefers-reduced-motion:reduce){
     .ticker-track{ animation:none; }
     .ticker-view{ overflow-x:auto; }
-    .ticker-pause, .ticker-group[aria-hidden]{ display:none; }
+    .ticker-group[aria-hidden]{ display:none; }
   }
 
   /* ---- top nav ---- */
@@ -483,7 +478,6 @@
 </header>
 
 <div class="ticker" id="ticker" role="region" aria-label="Son yeniliklər" hidden>
-  <button type="button" class="ticker-pause" id="tickerPause"></button>
   <div class="ticker-view"><div class="ticker-track" id="tickerTrack"></div></div>
 </div>
 
@@ -967,7 +961,6 @@
 
   // ---- ticker: ən yeni xəbər, məqalə və podcast başlıqları ----
   const ticker = document.getElementById('ticker');
-  const tickerPause = document.getElementById('tickerPause');
   function renderTicker(){
     const take = (list, n, kind, label, open) => (Array.isArray(list) ? list : []).slice(0, n)
       .map(item => ({ item, kind, label, open: open || (()=> openItem(item, kind)) }));
@@ -999,17 +992,7 @@
     const repeat = Math.max(1, Math.ceil(window.innerWidth / width));
     for(let i = 1; i < repeat * 2; i++) track.append(copy(group()));
     track.style.setProperty('--dur', Math.round(width * repeat / 55) + 's');
-    updatePause();
   }
-  function updatePause(){
-    const paused = ticker.classList.contains('paused');
-    tickerPause.innerHTML = paused
-      ? '<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5v11l9-5.500z"/></svg>'
-      : '<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2.500 1.500h3v11h-3zM8.500 1.500h3v11h-3z"/></svg>';
-    tickerPause.setAttribute('aria-label', t(paused ? 'Hərəkəti davam etdir' : 'Hərəkəti dayandır'));
-    tickerPause.title = tickerPause.getAttribute('aria-label');
-  }
-  tickerPause.addEventListener('click', ()=>{ ticker.classList.toggle('paused'); updatePause(); });
   let lastWidth = window.innerWidth;
   window.addEventListener('resize', ()=>{
     if(window.innerWidth === lastWidth) return;
