@@ -79,30 +79,32 @@
   .brand{
     display:flex; align-items:center; gap:10px;
   }
-  button.brand{
-    background:none; border:none; padding:6px 14px 6px 8px; margin:-6px 0 -6px -8px;
-    border-radius:999px; cursor:pointer; -webkit-tap-highlight-color:transparent;
-    transition:background 0.15s ease, transform 0.12s ease;
+  .brand-btn{
+    background:none; border:none; border-radius:999px; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:background 0.15s ease, color 0.15s ease, transform 0.12s ease;
   }
-  button.brand svg{ transition:transform 0.25s ease; }
-  button.brand .brand-word{ transition:color 0.15s ease; }
+  .brand-logo{ padding:7px; margin:-7px; }
+  .brand-logo svg{ transition:transform 0.25s ease; }
+  .brand-btn.brand-word{ padding:4px 12px; margin:-4px -12px -4px -6px; }
   @media (hover:hover){
-    button.brand:hover{ background:rgba(237,232,220,0.10); }
-    button.brand:hover svg{ transform:rotate(-10deg) scale(1.08); }
-    button.brand:hover .brand-word{ color:var(--paper); }
+    .brand-btn:hover{ background:rgba(237,232,220,0.10); }
+    .brand-logo:hover svg{ transform:rotate(-10deg) scale(1.08); }
+    .brand-btn.brand-word:hover{ color:var(--paper); }
   }
-  button.brand:active{ transform:scale(0.95); background:rgba(237,232,220,0.18); }
+  .brand-btn:active{ transform:scale(0.94); background:rgba(237,232,220,0.18); }
+  .brand-btn:focus-visible{ outline:2px solid var(--accent-soft); outline-offset:1px; }
   @media (prefers-reduced-motion:reduce){
-    button.brand, button.brand svg{ transition:none; }
-    button.brand:hover svg, button.brand:active{ transform:none; }
+    .brand-btn, .brand-logo svg{ transition:none; }
+    .brand-logo:hover svg, .brand-btn:active{ transform:none; }
   }
-  button.brand:focus-visible{ outline:2px solid var(--accent-soft); outline-offset:2px; }
   .brand svg{ flex-shrink:0; display:block; }
   .brand-word{
     font-family:'Fraunces', serif;
     font-style:italic;
     font-weight:500;
     font-size:1.4rem;
+    line-height:1.55;
     color:var(--accent-soft);
     letter-spacing:0.2px;
   }
@@ -392,7 +394,8 @@
 
 <header class="site">
   <div class="nav-wrap">
-    <button type="button" class="brand" onclick="goPage('home')" aria-label="Harbor, ana səhifəyə qayıt">
+    <div class="brand">
+      <button type="button" class="brand-btn brand-logo" onclick="goPage('home')" aria-label="Ana səhifəyə qayıt" title="Ana səhifə">
       <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <circle cx="15" cy="15" r="14" stroke="#6EC6E8" stroke-width="1.4" opacity="0.55"/>
         <path d="M6.5 18.5C9 20.7 12 21.8 15 21.8C18 21.8 21 20.7 23.5 18.5" stroke="#A9DEF0" stroke-width="1.6" stroke-linecap="round"/>
@@ -400,8 +403,9 @@
         <path d="M15 6.5L18.6 8.6" stroke="#D97C99" stroke-width="1.8" stroke-linecap="round"/>
         <circle cx="15" cy="17.6" r="2.1" fill="#F6F4F0"/>
       </svg>
-      <span class="brand-word">Harbor</span>
-    </button>
+      </button>
+      <button type="button" class="brand-btn brand-word" onclick="goAbout()" aria-label="Harbor haqqında" title="Harbor haqqında">Harbor</button>
+    </div>
 
     <button class="menu-toggle" id="menuToggle" aria-label="Menyunu aç" aria-expanded="false">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -497,7 +501,7 @@
       <p style="color:var(--ink-soft);">Yüklənir...</p>
     </div>
 
-    <div class="name-story">
+    <div class="name-story" id="haqqinda">
       <div class="word">Harbor<small>liman</small></div>
       <div class="story">
         <p>Bir gəmi üçün liman sadəcə coğrafi nöqtə deyil. Fırtınadan sonra nəfəs alacağın, lövbər sala biləcəyin, heç kimin səni oradan qovmayacağını bildiyin yerdir.</p>
@@ -771,6 +775,15 @@
     navTabs.classList.remove('open');
     menuToggle.setAttribute('aria-expanded', 'false');
     window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  // "Harbor" yazısı: ana səhifədəki "Harbor / liman" bölməsi
+  function goAbout(){
+    goPage('home');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const top = document.getElementById('haqqinda').getBoundingClientRect().top + window.scrollY
+      - document.querySelector('header.site').offsetHeight;
+    window.scrollTo({ top, behavior: calm ? 'auto' : 'smooth' });
   }
 
   // ---- article detail ----
