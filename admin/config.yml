@@ -47,7 +47,9 @@ collections:
                   - { label: "Sənəd: hesabat, bələdçi", value: "sened" }
                   - { label: "Quş: azadlıq, yaxşı xəbər", value: "azadliq" }
                   - { label: "Qıfıl: məhdudiyyət", value: "mehdudiyyet" }
-                  - { label: "Köynək: geyim, binder", value: "kofta" }
+                  - { label: "Binder", value: "binder" }
+                  - { label: "Body tape", value: "lent" }
+                  - { label: "Köynək: geyim", value: "kofta" }
                   - { label: "Söhbət", value: "soz" }
                   - { label: "Çanta: iş", value: "is" }
                   - { label: "İnsanlar: icma, dəstək", value: "destek" }
@@ -140,7 +142,9 @@ collections:
                   - { label: "Sənəd: hesabat, bələdçi", value: "sened" }
                   - { label: "Quş: azadlıq, yaxşı xəbər", value: "azadliq" }
                   - { label: "Qıfıl: məhdudiyyət", value: "mehdudiyyet" }
-                  - { label: "Köynək: geyim, binder", value: "kofta" }
+                  - { label: "Binder", value: "binder" }
+                  - { label: "Body tape", value: "lent" }
+                  - { label: "Köynək: geyim", value: "kofta" }
                   - { label: "Söhbət", value: "soz" }
                   - { label: "Çanta: iş", value: "is" }
                   - { label: "İnsanlar: icma, dəstək", value: "destek" }
@@ -227,7 +231,9 @@ collections:
                   - { label: "Sənəd: hesabat, bələdçi", value: "sened" }
                   - { label: "Quş: azadlıq, yaxşı xəbər", value: "azadliq" }
                   - { label: "Qıfıl: məhdudiyyət", value: "mehdudiyyet" }
-                  - { label: "Köynək: geyim, binder", value: "kofta" }
+                  - { label: "Binder", value: "binder" }
+                  - { label: "Body tape", value: "lent" }
+                  - { label: "Köynək: geyim", value: "kofta" }
                   - { label: "Söhbət", value: "soz" }
                   - { label: "Çanta: iş", value: "is" }
                   - { label: "İnsanlar: icma, dəstək", value: "destek" }
