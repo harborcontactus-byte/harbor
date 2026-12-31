@@ -263,16 +263,6 @@
   .contact-email:hover{ background:#1f2e3c; }
 
   /* ---- donate ---- */
-  .donate-grid{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
-  .panel{
-    background:var(--panel); color:var(--paper);
-    border-radius:var(--radius); padding:32px;
-  }
-  .panel h3{ color:var(--accent-soft); }
-  .panel p{ color:rgba(237,232,220,0.78); }
-  .impact-row{ display:flex; gap:20px; margin-top:20px; border-top:1px solid var(--line); padding-top:18px; }
-  .impact-row .num{ font-family:'Fraunces', serif; color:var(--accent-soft); font-size:1.6rem; }
-  .impact-row .label{ font-size:0.82rem; color:rgba(237,232,220,0.7); }
 
   /* ---- resources ---- */
   .res-grid{ display:grid; grid-template-columns:1fr 1fr; gap:40px; }
@@ -351,8 +341,7 @@
     .hero{ grid-template-columns:1fr; }
     .name-story{ grid-template-columns:1fr; }
     .pillars{ grid-template-columns:1fr; }
-    .donate-grid{ grid-template-columns:1fr; }
-    .res-grid{ grid-template-columns:1fr; }
+      .res-grid{ grid-template-columns:1fr; }
     .article-row{ grid-template-columns:1fr; gap:6px; }
     .episode-row{ grid-template-columns:auto 1fr; }
     .episode-meta{ grid-column:2; text-align:left; }
@@ -541,7 +530,7 @@
   <!-- DONATE -->
   <section class="page" id="page-donate">
     <div class="section-head"><h2>Dəstək ol</h2></div>
-    <div class="donate-grid">
+    <div>
       <div>
         <p>Verdiyin hər ianə birbaşa iki istiqamətə yönəlir: icma üzvlərinin bildirdiyi ehtiyac əşyalarının alınması və platformanın davamlı fəaliyyəti.</p>
         <div id="donateOpen" hidden>
@@ -550,15 +539,6 @@
         </div>
         <div id="donateClosed">
           <p><strong>Onlayn ianə tezliklə açılacaq.</strong> İndi dəstək olmaq istəyirsənsə, <a href="mailto:harbor.contactus@gmail.com">bizə yaz</a>.</p>
-        </div>
-      </div>
-      <div class="panel">
-        <h3>İanə haraya gedir?</h3>
-        <p>Şəffaflıq bizim üçün önəmlidir. Hər ay toplanan məbləğ və xərclənmə hesabatı bu bölmədə yenilənəcək.</p>
-        <div class="impact-row">
-          <div><div class="num">62%</div><div class="label">əşya təminatı</div></div>
-          <div><div class="num">28%</div><div class="label">platforma xərcləri</div></div>
-          <div><div class="num">10%</div><div class="label">ehtiyat fond</div></div>
         </div>
       </div>
     </div>
