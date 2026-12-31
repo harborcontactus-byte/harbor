@@ -7,7 +7,8 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAzMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiByeD0iNiIgZmlsbD0iIzFEMjczMyIvPjxjaXJjbGUgY3g9IjE1IiBjeT0iMTUiIHI9IjEyLjUiIHN0cm9rZT0iIzZFQzZFOCIgc3Ryb2tlLXdpZHRoPSIxLjQiIG9wYWNpdHk9IjAuNTUiLz48cGF0aCBkPSJNNi41IDE4LjVDOSAyMC43IDEyIDIxLjggMTUgMjEuOEMxOCAyMS44IDIxIDIwLjcgMjMuNSAxOC41IiBzdHJva2U9IiNBOURFRjAiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMTUgNi41VjE3LjUiIHN0cm9rZT0iI0Q5N0M5OSIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNSA2LjVMMTguNiA4LjYiIHN0cm9rZT0iI0Q5N0M5OSIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE1IiBjeT0iMTcuNiIgcj0iMi4xIiBmaWxsPSIjRjZGNEYwIi8+PC9zdmc+">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js"></script>
+<script src="js/marked.min.js"></script>
+<script src="js/sifre.js"></script>
 <style>
   :root{
     --ink:#1D2733;
@@ -292,6 +293,11 @@
   .item-list{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 20px; }
   .item-chip{ background:var(--paper-dim); border-radius:6px; padding:6px 12px; font-size:0.85rem; }
   form{ display:flex; flex-direction:column; gap:12px; margin-top:6px; }
+  fieldset{ border:0; margin:0; padding:0; min-width:0; display:flex; flex-direction:column; gap:12px; }
+  fieldset:disabled{ opacity:0.45; }
+  .safety{ border-left:3px solid var(--accent); padding:4px 0 4px 20px; margin:0 0 32px; }
+  .safety h3{ font-size:1.2rem; }
+  .safety p{ margin-bottom:0.6em; }
   label{ font-size:0.85rem; color:var(--ink-soft); font-weight:600; }
   input, textarea, select{
     border:1px solid var(--line-dark); border-radius:var(--radius);
@@ -579,6 +585,15 @@
   <!-- RESOURCES -->
   <section class="page" id="page-resources">
     <div class="section-head"><h2>Ehtiyaclar</h2></div>
+    <div class="safety" id="formOpen" hidden>
+      <h3>Sənin təhlükəsizliyin birinci yerdədir</h3>
+      <p>Adını soruşmuruq, rumuz kifayətdir. Yazdıqların göndərilməzdən əvvəl şifrələnir və onu yalnız Harbor komandası oxuya bilir. IP ünvanını müraciətlə birlikdə saxlamırıq. Müraciətlər 30 gündən sonra silinir.</p>
+      <p>Əlaqə üçün adın və nömrən görünməyən ayrıca hesab istifadə et, ev ünvanını yazma. İnternet provayderin bu sayta daxil olduğunu görə bilər. Bunu gizlətmək istəyirsənsə, Tor Browser istifadə et.</p>
+    </div>
+    <div class="safety" id="formClosed">
+      <h3>Formalar hazırda bağlıdır</h3>
+      <p>Bizə <a href="mailto:harbor.contactus@gmail.com">harbor.contactus@gmail.com</a> ünvanından yaza bilərsən.</p>
+    </div>
     <div class="res-grid">
       <div class="res-card">
         <h3>Kömək istəyirəm</h3>
@@ -590,12 +605,11 @@
           <span class="item-chip">Gigiyena vasitələri</span>
           <span class="item-chip">Digər</span>
         </div>
-        <form name="komek-isteyirem" method="POST" data-netlify="true" netlify-honeypot="website" data-confirm="req-confirm">
-          <input type="hidden" name="form-name" value="komek-isteyirem">
-          <p hidden><label>Bu sahəni boş saxla <input name="website" tabindex="-1" autocomplete="off"></label></p>
+        <form method="post" data-secure="Kömək istəyir" data-confirm="req-confirm">
+          <fieldset disabled>
           <div>
             <label>Nəyə ehtiyacın var?</label>
-            <select name="ehtiyac" required>
+            <select name="Ehtiyac" required>
               <option value="">Seç...</option>
               <option>Binder</option>
               <option>Body tape</option>
@@ -606,13 +620,14 @@
           </div>
           <div>
             <label>Əlavə qeyd (ölçü, təcililik və s.)</label>
-            <textarea name="qeyd" maxlength="1000" placeholder="İstəyə bağlı"></textarea>
+            <textarea name="Qeyd" maxlength="1000" placeholder="İstəyə bağlı"></textarea>
           </div>
           <div>
             <label>Sənə necə çatmaq olar? (anonim rumuz, email, Telegram və s.)</label>
-            <input type="text" name="elaqe" maxlength="200" autocomplete="off" required placeholder="Məs. @rumuz və ya email">
+            <input type="text" name="Əlaqə" maxlength="200" autocomplete="off" required placeholder="Məs. @rumuz və ya email">
           </div>
           <button type="submit" class="btn primary" style="align-self:flex-start;">Göndər</button>
+          </fieldset>
           <div class="confirm" id="req-confirm">Qəbul olundu. Komanda tezliklə səninlə əlaqə saxlayacaq.</div>
         </form>
       </div>
@@ -625,12 +640,11 @@
           <span class="item-chip">Pulla dəstək</span>
           <span class="item-chip">Çatdırılmada köməkçi oluram</span>
         </div>
-        <form name="komek-etmek-isteyirem" method="POST" data-netlify="true" netlify-honeypot="website" data-confirm="help-confirm">
-          <input type="hidden" name="form-name" value="komek-etmek-isteyirem">
-          <p hidden><label>Bu sahəni boş saxla <input name="website" tabindex="-1" autocomplete="off"></label></p>
+        <form method="post" data-secure="Kömək etmək istəyir" data-confirm="help-confirm">
+          <fieldset disabled>
           <div>
             <label>Necə kömək etmək istəyirsən?</label>
-            <select name="komek_novu" required>
+            <select name="Kömək növü" required>
               <option value="">Seç...</option>
               <option>Əşya bağışlayacam</option>
               <option>Pulla dəstək olacam</option>
@@ -639,14 +653,14 @@
           </div>
           <div>
             <label>Əlaqə (email və ya Telegram)</label>
-            <input type="text" name="elaqe" maxlength="200" autocomplete="off" required placeholder="Məs. email@domen.com">
+            <input type="text" name="Əlaqə" maxlength="200" autocomplete="off" required placeholder="Məs. email@domen.com">
           </div>
           <button type="submit" class="btn primary" style="align-self:flex-start;">Göndər</button>
+          </fieldset>
           <div class="confirm" id="help-confirm">Təşəkkürlər. Tezliklə səninlə əlaqə saxlanılacaq.</div>
         </form>
       </div>
     </div>
-    <p class="note" style="margin-top:24px;">Müraciətlər saytın hostinq xidmətində (Netlify) saxlanılır və onları Harbor komandası oxuyur. Xidmət IP ünvanı kimi texniki məlumatı da qeyd edə bilər. Təhlükəsizliyin üçün əsl adını, ev ünvanını və sənəd məlumatlarını yazma.</p>
   </section>
 
   <!-- CONTACT -->
@@ -926,31 +940,47 @@
     box.classList.add('show');
   }
 
-  // ---- help forms (Netlify Forms) ----
-  document.querySelectorAll('form[data-confirm]').forEach(form=>{
-    const box = document.getElementById(form.dataset.confirm);
-    const okText = box.textContent;
-    const btn = form.querySelector('button[type="submit"]');
-    form.addEventListener('submit', async (e)=>{
-      e.preventDefault();
-      box.classList.remove('show');
-      btn.disabled = true;
-      try{
-        const res = await fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(new FormData(form)).toString()
-        });
-        if(!res.ok) throw new Error(res.status);
-        form.reset();
-        box.textContent = okText;
-      } catch(err){
-        box.textContent = 'Göndərmək alınmadı. Yenidən cəhd et və ya harbor.contactus@gmail.com ünvanına yaz.';
-      }
-      btn.disabled = false;
-      box.classList.add('show');
+  // ---- help forms (brauzerdə şifrələnir, bax: js/sifre.js) ----
+  function openForms(publicKey){
+    document.querySelectorAll('form[data-secure]').forEach(form=>{
+      const box = document.getElementById(form.dataset.confirm);
+      const okText = box.textContent;
+      const fields = form.querySelector('fieldset');
+      fields.disabled = false;
+      form.addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        if(fields.disabled) return;
+        const data = { 'Növ': form.dataset.secure, ...Object.fromEntries(new FormData(form)) };
+        box.classList.remove('show');
+        fields.disabled = true;
+        try{
+          const res = await fetch('/api/muraciet', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(await HarborSifre.encrypt(publicKey, data))
+          });
+          if(res.status !== 201) throw new Error(res.status);
+          form.reset();
+          box.textContent = okText;
+        } catch(err){
+          box.textContent = 'Göndərmək alınmadı. Bir az sonra yenidən cəhd et və ya harbor.contactus@gmail.com ünvanına yaz.';
+        }
+        fields.disabled = false;
+        box.classList.add('show');
+      });
     });
-  });
+    document.getElementById('formOpen').hidden = false;
+    document.getElementById('formClosed').hidden = true;
+  }
+
+  fetch('content/acar.json', { cache: 'no-store' })
+    .then(r => r.json())
+    .then(async ({ publicKey }) => {
+      if(!publicKey) return;
+      await HarborSifre.importPublic(publicKey);
+      openForms(publicKey);
+    })
+    .catch(err => console.error('Formalar açılmadı:', err));
 
   function showConfirm(id){
     document.getElementById(id).classList.add('show');
