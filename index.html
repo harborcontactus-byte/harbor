@@ -215,6 +215,7 @@
   .story-form{ max-width:640px; }
   .story-form textarea{ min-height:220px; width:100%; }
   .story-form input, .story-form select{ width:100%; }
+  .counter{ margin:6px 0 0; font-size:.85rem; font-variant-numeric:tabular-nums; }
   .preview-bar{ background:var(--accent); color:#1D2733; text-align:center; padding:8px 16px; font-size:0.85rem; font-weight:600; }
   .lang-select{
     flex-shrink:0; margin-left:auto; background:var(--ink); color:var(--paper);
@@ -732,7 +733,8 @@
     </div>
     <form class="story-form" method="post" data-secure="Hekayə" data-confirm="story-confirm" data-ok="Təşəkkürlər. Hekayən bizə çatdı.">
       <fieldset disabled>
-        <div><label for="st-text">Hekayən</label><textarea id="st-text" name="Hekayə" required maxlength="5000"></textarea></div>
+        <div><label for="st-text">Hekayən</label><textarea id="st-text" name="Hekayə" required maxlength="15000" aria-describedby="st-count"></textarea>
+          <p class="counter" id="st-count"><span id="st-num">0 / 15 000</span> <strong id="st-full" role="status"><span hidden>Limit doldu. Artıq hissə kəsilib, davamını ayrıca göndər.</span></strong></p></div>
         <div><label for="st-use">Dərc edə bilərik?</label>
           <select id="st-use" name="Dərc" required>
             <option value="">Seç...</option>
@@ -1381,6 +1383,18 @@
   const langSelect = document.getElementById('langSelect');
   langSelect.value = D.lang;
   langSelect.addEventListener('change', ()=>{ D.set(langSelect.value); renderAll(); });
+
+  // ---- hekayə sayğacı ----
+  const storyText = document.getElementById('st-text');
+  const countStory = ()=>{
+    const group = n => String(n).replace(/\B(?=(\d{3})+$)/g, ' ');
+    const n = storyText.value.length, max = storyText.maxLength;
+    document.getElementById('st-num').textContent = `${group(n)} / ${group(max)}`;
+    document.querySelector('#st-full span').hidden = n < max;
+  };
+  storyText.addEventListener('input', countStory);
+  storyText.form.addEventListener('reset', ()=> setTimeout(countStory));
+  countStory();
 
   // ---- help forms (brauzerdə şifrələnir, bax: js/sifre.js) ----
   function openForms(publicKey){

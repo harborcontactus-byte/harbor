@@ -1,6 +1,6 @@
 // Müraciətin şifrələnməsi: ECDH P-256 + HKDF-SHA256 + AES-256-GCM (WebCrypto).
 window.HarborSifre = (() => {
-  const PAD = 16384; // bütün müraciətlər eyni ölçüdə görünsün
+  const PAD = 65536; // bütün müraciətlər eyni ölçüdə görünsün; 15 000 simvolluq hekayə hər əlifbada sığır
   const EC = { name: 'ECDH', namedCurve: 'P-256' };
   const enc = new TextEncoder();
   const b64 = (buf) => btoa(Array.from(new Uint8Array(buf), (c) => String.fromCharCode(c)).join(''));
