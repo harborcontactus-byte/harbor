@@ -2,6 +2,32 @@
   "news": [
     {
       "draft": false,
+      "date": "2026-12-29",
+      "region": "qafqaz",
+      "art": "mehkeme",
+      "title": "Fransa məhkəməsi: Gürcüstan \"təhlükəsiz ölkə\" siyahısında saxlanılmamalı idi",
+      "desc": "Qərar Gürcüstandan olan sığınacaq müraciətləri üçün əhəmiyyətlidir, amma təsiri məhduddur.",
+      "body": "Fransanın Dövlət Şurası 22 dekabrda sığınacaq idarəsinin 2025-ci ildə Gürcüstanı \"təhlükəsiz ölkə\" sayan qərarını ləğv edib. Məhkəmə ölkədə vəziyyətin sürətlə pisləşdiyini əsas götürüb. Qərarda gey, biseksual və trans insanların hüquqlarını məhdudlaşdıran \"ailə dəyərləri\" qanunu da xatırlanır.\n\nBu, yalnız Fransanın 2025-ci il siyahısına aiddir. İyundan qüvvədə olan ümumi Avropa siyahısında Gürcüstan qalır.",
+      "source": "Minority Azerbaijan",
+      "source_url": "https://minorityaze.org/en/2075-french-court-annuls-georgias-safe-country-listing",
+      "en": {
+        "title": "French court: Georgia should not have stayed on the \"safe country\" list",
+        "desc": "The ruling matters for asylum claims from Georgia, though its effect is limited.",
+        "body": "On 22 December, France's Council of State cancelled a 2025 decision by the asylum office that treated Georgia as a \"safe country\". The court pointed to a situation that was quickly getting worse. The ruling also mentions the \"family values\" law that limits the rights of gay, bisexual and trans people.\n\nIt covers only the French list for 2025. Georgia remains on the common European list in force since June."
+      },
+      "ru": {
+        "title": "Суд во Франции: Грузию не следовало оставлять в списке «безопасных стран»",
+        "desc": "Решение важно для просьб об убежище из Грузии, но его действие ограничено.",
+        "body": "22 декабря Государственный совет Франции отменил решение 2025 года, по которому ведомство по делам беженцев считало Грузию «безопасной страной». Суд указал, что ситуация быстро ухудшалась. В решении упомянут и закон о «семейных ценностях», ограничивающий права геев, бисексуальных и трансгендерных людей.\n\nРечь только о французском списке 2025 года. В общем европейском списке, который действует с июня, Грузия остаётся."
+      },
+      "tr": {
+        "title": "Fransa mahkemesi: Gürcistan \"güvenli ülke\" listesinde kalmamalıydı",
+        "desc": "Karar Gürcistan'dan yapılan sığınma başvuruları için önemli, ancak etkisi sınırlı.",
+        "body": "Fransa Danıştayı 22 Aralık'ta, sığınma kurumunun 2025'te Gürcistan'ı \"güvenli ülke\" sayan kararını iptal etti. Mahkeme durumun hızla kötüleştiğine dikkat çekti. Kararda gey, biseksüel ve trans kişilerin haklarını kısıtlayan \"aile değerleri\" yasası da anılıyor.\n\nKarar yalnızca Fransa'nın 2025 listesini kapsıyor. Hazirandan beri geçerli ortak Avrupa listesinde Gürcistan yer almaya devam ediyor."
+      }
+    },
+    {
+      "draft": false,
       "date": "2026-12-28",
       "region": "dünya",
       "title": "BMT: LGBTİQ+ insanlara qarşı təqib hamı üçün təhlükədir",
@@ -23,6 +49,33 @@
         "title": "BM: LGBTİQ+ kişilere yönelik zulüm herkes için tehlike",
         "desc": "BM insan hakları yetkilisi birçok ülkede artan tutuklama ve kısıtlamalara dikkat çekti.",
         "body": "BM İnsan Hakları Yüksek Komiseri Volker Türk, 28 Aralık'ta LGBTİQ+ kişilere yönelik saldırıların ve kısıtlayıcı yasaların arttığını söyledi. Ona göre bir azınlığa nefret olağanlaşınca sıra başka gruplara da gelebilir.\n\nEleştirilen ülkeler arasında Senegal, Türkiye, Belarus ve Rusya var. Trinidad ve Tobago, Macaristan ve Nepal'deki değişiklikler ise ilerleme olarak gösterildi."
+      },
+      "art": "dunya"
+    },
+    {
+      "draft": false,
+      "date": "2026-12-25",
+      "region": "dünya",
+      "art": "azadliq",
+      "title": "Türkiyədə Kaos GL üzvləri və bir jurnalist azadlığa buraxıldı",
+      "desc": "Beş nəfər üç aydan çox həbsdə idi, məhkəmə prosesi isə davam edir.",
+      "body": "Ankarada məhkəmə 24 dekabrda Kaos GL-in dörd idarə heyəti üzvünün və bir jurnalistin azad edilməsinə qərar verib. İş təşkilatın saytındakı və sosial şəbəkələrindəki məzmunla bağlıdır.\n\nÜmumilikdə 17 nəfər mühakimə olunur. Növbəti iclas 20 aprel 2027-ci ilə təyin edilib.",
+      "source": "Minority Azerbaijan",
+      "source_url": "https://minorityaze.org/en/2062-kaos-gl-leaders-tugba-tekerek-freed",
+      "en": {
+        "title": "Kaos GL members and a journalist released in Türkiye",
+        "desc": "Five people had been held for more than three months. The trial goes on.",
+        "body": "On 24 December, a court in Ankara ordered the release of four Kaos GL board members and a journalist. The case concerns content on the organisation's website and social media.\n\nSeventeen people are on trial in total. The next hearing is set for 20 April 2027."
+      },
+      "ru": {
+        "title": "В Турции освободили членов Kaos GL и журналистку",
+        "desc": "Пять человек провели под стражей больше трёх месяцев. Суд продолжается.",
+        "body": "24 декабря суд в Анкаре постановил освободить четырёх членов правления Kaos GL и журналистку. Дело касается материалов на сайте и в соцсетях организации.\n\nВсего на скамье подсудимых 17 человек. Следующее заседание назначено на 20 апреля 2027 года."
+      },
+      "tr": {
+        "title": "Türkiye'de Kaos GL üyeleri ve bir gazeteci serbest bırakıldı",
+        "desc": "Beş kişi üç aydan uzun süredir tutukluydu. Dava sürüyor.",
+        "body": "Ankara'daki mahkeme 24 Aralık'ta Kaos GL'nin dört yönetim kurulu üyesinin ve bir gazetecinin serbest bırakılmasına karar verdi. Dava, derneğin internet sitesi ve sosyal medyasındaki içeriklerle ilgili.\n\nToplam 17 kişi yargılanıyor. Bir sonraki duruşma 20 Nisan 2027'de."
       }
     },
     {
@@ -48,7 +101,8 @@
         "title": "Azerbaycan'da sigortalar geçiş süreciyle ilgili sağlık hizmetlerini kapsamıyor",
         "desc": "Minority Azerbaijan dokuz sigorta şirketinin açık kurallarını inceledi.",
         "body": "İncelemeye göre dokuz gönüllü sağlık sigortası şirketinden beşi cinsiyet uyum ameliyatını açıkça kapsam dışı bırakıyor. Hiçbiri hormon tedavisini karşıladığını belirtmiyor. Beş şirketten birinin lisansı kasımda iptal edildi.\n\nYazarlar yalnızca yayımlanmış kurallara baktı, şirketlerin tek tek kararlarını incelemedi."
-      }
+      },
+      "art": "saglamliq"
     },
     {
       "draft": false,
@@ -73,6 +127,59 @@
         "title": "Polonya'da mahkeme çocuğun iki annesini tanıdı",
         "desc": "Krakov'daki mahkeme İspanya'da verilen doğum belgesinin kaydedilmesine karar verdi.",
         "body": "Kız çocuğu 2018'de İspanya'da doğdu ve belgesinde ebeveyn olarak iki kadın yazıyor. Polonya nüfus idaresi belgeyi kabul etmemişti. 17 Aralık'ta Krakov idare mahkemesi belgenin kaydedilmesine hükmetti.\n\nKarar kesin değil, itiraz edilebilir."
+      },
+      "art": "aile"
+    },
+    {
+      "draft": false,
+      "date": "2026-12-14",
+      "region": "dünya",
+      "art": "mehdudiyyet",
+      "title": "Qanada LGBTQ+ əleyhinə qanun layihəsi prezidentin imzasını gözləyir",
+      "desc": "Parlament layihəni üçüncü dəfə qəbul edib, amma o hələ qüvvəyə minməyib.",
+      "body": "Qana parlamenti 14 dekabrda LGBTQ+ insanlar və təşkilatlar üçün həbs cəzası nəzərdə tutan layihəni qəbul edib. Sənəd yalnız prezident Con Mahama imzalasa, qanun olacaq.\n\nBMT ekspertləri 18 dekabrda ondan layihəni imzalamamağı xahiş ediblər.",
+      "source": "Minority Azerbaijan",
+      "source_url": "https://minorityaze.org/en/2051-ghana-passes-anti-lgbtiq-law-for-the-third-time",
+      "en": {
+        "title": "Ghana's anti-LGBTQ+ bill awaits the president's signature",
+        "desc": "Parliament has passed it for the third time, but it is not in force yet.",
+        "body": "On 14 December, Ghana's parliament passed a bill that provides for prison terms for LGBTQ+ people and organisations. It becomes law only if President John Mahama signs it.\n\nOn 18 December, UN experts asked him not to."
+      },
+      "ru": {
+        "title": "Законопроект против ЛГБТК+ в Гане ждёт подписи президента",
+        "desc": "Парламент принял его в третий раз, но он ещё не вступил в силу.",
+        "body": "14 декабря парламент Ганы принял законопроект, который предусматривает тюремные сроки для ЛГБТК+ людей и организаций. Законом он станет, только если его подпишет президент Джон Махама.\n\n18 декабря эксперты ООН попросили его этого не делать."
+      },
+      "tr": {
+        "title": "Gana'daki LGBTQ+ karşıtı tasarı cumhurbaşkanının imzasını bekliyor",
+        "desc": "Parlamento tasarıyı üçüncü kez kabul etti, ancak henüz yürürlükte değil.",
+        "body": "Gana parlamentosu 14 Aralık'ta LGBTQ+ kişiler ve kuruluşlar için hapis cezası öngören tasarıyı kabul etti. Tasarı ancak Cumhurbaşkanı John Mahama imzalarsa yasalaşacak.\n\nBM uzmanları 18 Aralık'ta ondan imzalamamasını istedi."
+      }
+    },
+    {
+      "draft": false,
+      "date": "2026-12-13",
+      "region": "qafqaz",
+      "art": "sened",
+      "title": "Azərbaycanın insan haqları hesabatlarında kuir insanlar görünmür",
+      "desc": "Araşdırma 2026-cı ilin rəsmi materiallarında bu mövzunun ayrıca qeyd olunmadığını göstərir.",
+      "body": "Minority Azerbaijan Ombudsmanın 2025-ci il üzrə hesabatında LGBTİQ+ mövzusuna aid 11 sözü axtarıb və heç birini tapmayıb. Baxılan digər rəsmi materiallarda da cinsi oriyentasiya və gender kimliyinə görə ayrı-seçkilik ayrıca qeyd olunmur.\n\nMüəlliflər vurğulayır ki, bu, şikayət olmadığını göstərmir. Məlumat sadəcə bu əlamətlər üzrə ayrılmır.",
+      "source": "Minority Azerbaijan",
+      "source_url": "https://minorityaze.org/en/2047-queer-people-go-unseen-in-azerbaijans-rights-reports",
+      "en": {
+        "title": "Queer people are missing from Azerbaijan's human rights reports",
+        "desc": "A review finds that official materials from 2026 do not mention the topic separately.",
+        "body": "Minority Azerbaijan searched the Ombudsperson's report on 2025 for 11 terms linked to LGBTIQ+ people and found none of them. The other official materials it checked do not single out discrimination over sexual orientation or gender identity either.\n\nThe authors stress that this does not mean there were no complaints. The figures are simply not broken down this way."
+      },
+      "ru": {
+        "title": "Квир-людей не видно в отчётах о правах человека в Азербайджане",
+        "desc": "Обзор показывает: в официальных материалах 2026 года эта тема отдельно не упоминается.",
+        "body": "Minority Azerbaijan искал в отчёте омбудсмена за 2025 год 11 слов, связанных с ЛГБТИК+ людьми, и не нашёл ни одного. В других изученных официальных материалах дискриминация по сексуальной ориентации и гендерной идентичности тоже отдельно не выделена.\n\nАвторы подчёркивают: это не значит, что жалоб не было. Данные просто не разделяют по этим признакам."
+      },
+      "tr": {
+        "title": "Azerbaycan'ın insan hakları raporlarında kuir kişiler görünmüyor",
+        "desc": "İnceleme, 2026 yılının resmî belgelerinde konunun ayrıca anılmadığını gösteriyor.",
+        "body": "Minority Azerbaijan, Ombudsman'ın 2025 yılına ait raporunda LGBTİQ+ kişilerle ilgili 11 sözcüğü aradı ve hiçbirini bulamadı. İncelenen diğer resmî belgelerde de cinsel yönelim ve cinsiyet kimliğine dayalı ayrımcılık ayrıca belirtilmiyor.\n\nYazarlar bunun şikâyet olmadığı anlamına gelmediğini vurguluyor. Veriler bu ölçütlere göre ayrılmıyor."
       }
     },
     {
@@ -98,7 +205,8 @@
         "title": "\"201\": şiddeti anonim bildirmek için yeni bir yol",
         "desc": "Barama ve Nafas, Azerbaycan'da LGBTİQ+ kişilere yönelik olayları kaydetmek için çevrimiçi form açtı.",
         "body": "Form 10 Aralık İnsan Hakları Günü'nde yayına girdi. Şiddet veya ayrımcılık yaşayanlar bunu adını vermeden bildirebilir. Veriler rapor, araştırma ve savunuculuk için kullanılabilir.\n\n\"201\" acil yardım hizmeti değildir. Tehlikedeysen 112'yi ara."
-      }
+      },
+      "art": "ses"
     },
     {
       "draft": false,
@@ -123,6 +231,33 @@
         "title": "Japonya'da mahkeme yurt dışında yapılan evliliği tanıdı",
         "desc": "Fransa'da evlenen iki kadının evliliği Japon hukukuna göre geçerli sayıldı.",
         "body": "Aile mahkemesi 1 Aralık'ta Amagasaki kentine, çiftin Fransa'da aldığı evlilik belgesini kabul etmesini söyledi. Çift 2018'de evlenmiş, kent belgeyi reddedince mahkemeye başvurmuştu.\n\nJaponya'da eşcinsel çiftler hâlâ evlenemiyor. Kent karara itiraz edebilir."
+      },
+      "art": "nikah"
+    },
+    {
+      "draft": false,
+      "date": "2026-12-05",
+      "region": "qafqaz",
+      "art": "qanun",
+      "title": "Ermənistanda bərabərlik qanunu müzakirə olunur",
+      "desc": "Layihədə ilk dəfə cinsi oriyentasiya qorunan əlamət kimi göstərilib.",
+      "body": "Ermənistan hökuməti 15 oktyabrda ayrı-seçkiliyə qarşı qanun layihəsini təsdiqləyib. Qəbul olunsa, ayrı-seçkiliklə üzləşən insan məhkəməyə müraciət edib təzminat tələb edə biləcək.\n\nPink Armenia layihədə gender kimliyinin olmadığını və qanunun təkbaşına zorakılığı dayandırmayacağını bildirir.",
+      "source": "Bytes Europe / DW",
+      "source_url": "https://www.byteseu.com/2570274/",
+      "en": {
+        "title": "Armenia debates an equality law",
+        "desc": "For the first time, the draft lists sexual orientation as a protected ground.",
+        "body": "On 15 October, the Armenian government approved a draft law against discrimination. If it is adopted, people who face discrimination will be able to go to court and claim compensation.\n\nPink Armenia notes that the draft leaves out gender identity and that a law alone will not stop violence."
+      },
+      "ru": {
+        "title": "В Армении обсуждают закон о равенстве",
+        "desc": "В проекте впервые среди защищаемых признаков указана сексуальная ориентация.",
+        "body": "15 октября правительство Армении одобрило законопроект против дискриминации. Если его примут, люди, столкнувшиеся с дискриминацией, смогут обратиться в суд и требовать компенсации.\n\nPink Armenia отмечает, что в проекте нет гендерной идентичности и что один закон не остановит насилие."
+      },
+      "tr": {
+        "title": "Ermenistan'da eşitlik yasası tartışılıyor",
+        "desc": "Taslakta ilk kez cinsel yönelim korunan özellikler arasında yer alıyor.",
+        "body": "Ermenistan hükümeti 15 Ekim'de ayrımcılığa karşı yasa taslağını onayladı. Kabul edilirse ayrımcılığa uğrayanlar mahkemeye başvurup tazminat isteyebilecek.\n\nPink Armenia, taslakta cinsiyet kimliğinin bulunmadığını ve yasanın tek başına şiddeti durdurmayacağını belirtiyor."
       }
     },
     {
@@ -148,6 +283,59 @@
         "title": "Tbilisi Pride çalışmalarını Brüksel'e taşıdı",
         "desc": "Kuruluş, Gürcistan'da çalışmanın artık çok tehlikeli olduğunu söylüyor.",
         "body": "Ekip artık Avrupa kuruluşu Forbidden Colours'ın Brüksel'deki ofisinde çalışıyor. Taşınma 18 Kasım'da duyuruldu. Neden olarak LGBTQ+ karşıtı yasalar, sivil topluma getirilen kısıtlamalar ve aşırı sağcı grupların saldırıları gösteriliyor.\n\nTbilisi Pride çalışmalarını sürgünden sürdüreceğini belirtiyor."
+      },
+      "art": "yol"
+    },
+    {
+      "draft": false,
+      "date": "2026-10-14",
+      "region": "dünya",
+      "art": "qanun",
+      "title": "Macarıstan \"təbliğat\" qanununun LGBTQ+ əleyhinə hissəsini ləğv etdi",
+      "desc": "Parlament 2021-ci ildə qoyulmuş məhdudiyyətləri 139 səslə aradan qaldırıb.",
+      "body": "Parlament 13 oktyabrda LGBTQ+ mövzularının uşaqların görə biləcəyi materiallarda göstərilməsinə qoyulan qadağanı ləğv edib. Bundan əvvəl, apreldə Avropa İttifaqının məhkəməsi həmin qanunun Avropa hüququna zidd olduğunu müəyyən etmişdi.\n\nUşaqları açıq seksual və zorakı məzmundan qoruyan qaydalar qüvvədə qalır.",
+      "source": "ILGA-Europe",
+      "source_url": "https://www.ilga-europe.org/news/hungary-repeals-anti-propaganda-law/",
+      "en": {
+        "title": "Hungary scraps the anti-LGBTQ+ parts of its \"propaganda\" law",
+        "desc": "Parliament lifted the restrictions from 2021 with 139 votes.",
+        "body": "On 13 October, parliament ended the ban on showing LGBTQ+ topics in material that children can see. In April, the EU's top court had found that the law went against European rules.\n\nThe provisions that protect children from sexually explicit and violent content stay in place."
+      },
+      "ru": {
+        "title": "Венгрия отменила нормы против ЛГБТК+ в законе о «пропаганде»",
+        "desc": "Парламент снял ограничения 2021 года 139 голосами.",
+        "body": "13 октября парламент отменил запрет показывать темы ЛГБТК+ в материалах, доступных детям. В апреле суд Европейского союза признал, что закон противоречит европейским нормам.\n\nПравила, которые защищают детей от откровенного сексуального и жестокого контента, сохраняются."
+      },
+      "tr": {
+        "title": "Macaristan \"propaganda\" yasasının LGBTQ+ karşıtı bölümlerini kaldırdı",
+        "desc": "Parlamento 2021 tarihli kısıtlamaları 139 oyla sona erdirdi.",
+        "body": "Parlamento 13 Ekim'de, çocukların erişebildiği içeriklerde LGBTQ+ konularının gösterilmesine yönelik yasağı kaldırdı. Nisan ayında AB'nin en yüksek mahkemesi yasanın Avropa kurallarına aykırı olduğuna hükmetmişti.\n\nÇocukları açık cinsel ve şiddet içerikli yayınlardan koruyan kurallar yürürlükte kalıyor."
+      }
+    },
+    {
+      "draft": false,
+      "date": "2026-04-28",
+      "region": "dünya",
+      "art": "azadliq",
+      "title": "Botsvana eynicinsli münasibətlərə qadağanı qanundan sildi",
+      "desc": "Məhkəmə qadağanı 2019-cu ildə ləğv etmişdi, mətni isə qanunda qalırdı.",
+      "body": "Botsvana hökuməti müstəmləkə dövründən qalan maddələri 26 martda cinayət məcəlləsindən rəsmən çıxarıb. Bu maddələr könüllü eynicinsli münasibətləri cinayət sayırdı.\n\nDəyişiklik ölkədəki təşkilatların uzun illər apardığı məhkəmə mübarizəsindən sonra baş verib.",
+      "source": "Washington Blade",
+      "source_url": "https://www.washingtonblade.com/2026/04/28/botswana-repeals-colonial-era-sodomy-law/",
+      "en": {
+        "title": "Botswana removes the ban on same-sex relations from its laws",
+        "desc": "A court had struck it down in 2019, but the wording was still on the books.",
+        "body": "On 26 March, Botswana's government formally took the colonial-era provisions out of the penal code. They had treated consensual same-sex relations as a crime.\n\nThe change follows many years of legal work by local organisations."
+      },
+      "ru": {
+        "title": "Ботсвана убрала из закона запрет на однополые отношения",
+        "desc": "Суд отменил его ещё в 2019 году, но текст оставался в кодексе.",
+        "body": "26 марта правительство Ботсваны официально исключило из уголовного кодекса нормы колониальных времён. Они считали добровольные однополые отношения преступлением.\n\nЭтому предшествовали годы судебной борьбы местных организаций."
+      },
+      "tr": {
+        "title": "Botsvana eşcinsel ilişki yasağını yasalarından çıkardı",
+        "desc": "Mahkeme yasağı 2019'da iptal etmişti, ancak metin yasada duruyordu.",
+        "body": "Botsvana hükümeti sömürge döneminden kalan maddeleri 26 Mart'ta ceza yasasından resmen çıkardı. Bu maddeler rızaya dayalı eşcinsel ilişkileri suç sayıyordu.\n\nDeğişiklik, yerel kuruluşların yıllar süren hukuk mücadelesinin ardından geldi."
       }
     }
   ]

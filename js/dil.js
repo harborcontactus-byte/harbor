@@ -50,6 +50,7 @@ window.HarborDil = (() => {
       'Use a nickname to tell us what you need. The community is here for you.',
       'Напиши под псевдонимом, что тебе нужно. Сообщество рядом.',
       'İhtiyacın olan eşyayı takma adla bildir, topluluk seni yalnız bırakmasın.'],
+    ['Son xəbərlər', 'Latest news', 'Последние новости', 'Son haberler'],
     ['Son yazılar', 'Latest articles', 'Последние статьи', 'Son yazılar'],
     ['Hamısına bax →', 'See all →', 'Смотреть все →', 'Tümünü gör →'],
     ['Yüklənir...', 'Loading...', 'Загрузка...', 'Yükleniyor...'],

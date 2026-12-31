@@ -86,6 +86,25 @@ collections:
                 options:
                   - { label: "Qafqaz", value: "qafqaz" }
                   - { label: "Dünya", value: "dünya" }
+              - label: "İllüstrasiya"
+                name: "art"
+                widget: "select"
+                default: "liman"
+                required: false
+                options:
+                  - { label: "Mayak (ümumi)", value: "liman" }
+                  - { label: "Məhkəmə", value: "mehkeme" }
+                  - { label: "Qanun, parlament", value: "qanun" }
+                  - { label: "Dünya", value: "dunya" }
+                  - { label: "Sağlamlıq", value: "saglamliq" }
+                  - { label: "Ailə", value: "aile" }
+                  - { label: "Nikah", value: "nikah" }
+                  - { label: "Yol, mühacirət", value: "yol" }
+                  - { label: "Səs, kampaniya", value: "ses" }
+                  - { label: "Hesabat, araşdırma", value: "sened" }
+                  - { label: "Azadlıq, yaxşı xəbər", value: "azadliq" }
+                  - { label: "Məhdudiyyət", value: "mehdudiyyet" }
+              - { label: "Öz şəklin", name: "image", widget: "image", required: false, hint: "İstəyə bağlı. Yalnız istifadə hüququn olan və insanları tanıtmayan şəkil. Boş qalsa, illüstrasiya görünür" }
               - { label: "Başlıq", name: "title", widget: "string" }
               - { label: "Qısa təsvir", name: "desc", widget: "text" }
               - { label: "Əsas mətn", name: "body", widget: "markdown", required: false }
