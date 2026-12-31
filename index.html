@@ -186,12 +186,6 @@
   }
   .newsletter-block h2{ margin-bottom:8px; }
   .newsletter-block p{ margin:0 auto 20px; }
-  .newsletter-form{
-    display:flex; gap:10px; justify-content:center; flex-wrap:wrap;
-    max-width:420px; margin:0 auto;
-  }
-  .newsletter-form input{ flex:1; min-width:200px; }
-  .newsletter-block .confirm{ max-width:420px; margin:14px auto 0; }
 
   /* ---- articles ---- */
   .section-head{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:28px; gap:16px; flex-wrap:wrap;}
@@ -270,12 +264,6 @@
 
   /* ---- donate ---- */
   .donate-grid{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
-  .amount-row{ display:flex; gap:10px; flex-wrap:wrap; margin:18px 0 22px; }
-  .amount-row button{
-    padding:10px 18px; border-radius:999px; border:1px solid var(--ink);
-    background:none; cursor:pointer; font-weight:600; font-size:0.95rem;
-  }
-  .amount-row button.sel{ background:var(--ink); color:var(--paper); }
   .panel{
     background:var(--panel); color:var(--paper);
     border-radius:var(--radius); padding:32px;
@@ -509,14 +497,10 @@
       </div>
     </div>
 
-    <div class="newsletter-block">
+    <div class="newsletter-block" data-telegram-block hidden>
       <h2>Bizdən xəbərdar ol</h2>
-      <p>Yeni məqalə, podcast bölümü və elanlardan xəbərdar olmaq üçün emailini burax.</p>
-      <form class="newsletter-form" onsubmit="event.preventDefault(); showConfirm('news-confirm');">
-        <input type="email" required placeholder="Email ünvanın">
-        <button type="submit" class="btn primary">Abunə ol</button>
-      </form>
-      <div class="confirm" id="news-confirm">Təşəkkürlər, abunə oldun.</div>
+      <p>Yeni məqalə, podcast bölümü və elanları Telegram kanalımızda paylaşırıq. Emailini soruşmuruq.</p>
+      <a class="btn primary" data-social="telegram" hidden target="_blank" rel="noopener noreferrer">Telegram kanalına keç</a>
     </div>
   </section>
 
@@ -558,17 +542,14 @@
     <div class="section-head"><h2>Dəstək ol</h2></div>
     <div class="donate-grid">
       <div>
-        <p>Verdiyin hər ianə birbaşa iki istiqamətə yönəlir: icma üzvlərinin bildirdiyi ehtiyac əşyalarının alınması və platformanın davamlı fəaliyyəti. Məbləği seç və ya öz məbləğini yaz.</p>
-        <div class="amount-row" id="amount-row">
-          <button data-amt="10">10 AZN</button>
-          <button data-amt="25">25 AZN</button>
-          <button data-amt="50">50 AZN</button>
-          <button data-amt="100">100 AZN</button>
+        <p>Verdiyin hər ianə birbaşa iki istiqamətə yönəlir: icma üzvlərinin bildirdiyi ehtiyac əşyalarının alınması və platformanın davamlı fəaliyyəti.</p>
+        <div id="donateOpen" hidden>
+          <a class="btn primary" id="donateLink" target="_blank" rel="noopener noreferrer">Bizə kofe al</a>
+          <p class="note">Ödəniş ayrıca saytda aparılır, kart məlumatın Harbor-a düşmür. Adın və mesajın həmin saytda görünə bilər, istəmirsənsə, əsl adını yazma.</p>
         </div>
-        <input type="number" id="customAmt" placeholder="Öz məbləğini yaz (AZN)" style="max-width:240px; margin-bottom:16px;">
-        <div><button class="btn primary" onclick="submitDonation()">İanə et</button></div>
-        <div class="confirm" id="donate-confirm">Təşəkkürlər. Dəstəyin qeydə alındı.</div>
-        <p class="note">Qeyd: bu, nümunə interfeysdir. Real ödəniş inteqrasiyası (məs. Stripe, Payriff) backend qoşulduqdan sonra aktivləşəcək.</p>
+        <div id="donateClosed">
+          <p><strong>Onlayn ianə tezliklə açılacaq.</strong> İndi dəstək olmaq istəyirsənsə, <a href="mailto:harbor.contactus@gmail.com">bizə yaz</a>.</p>
+        </div>
       </div>
       <div class="panel">
         <h3>İanə haraya gedir?</h3>
@@ -744,6 +725,14 @@
       if(ok) a.href = url;
       a.hidden = !ok;
     });
+    document.querySelector('[data-telegram-block]').hidden = !val('telegram').startsWith('https://');
+
+    const donate = val('donate_url');
+    const canDonate = donate.startsWith('https://');
+    if(canDonate) document.getElementById('donateLink').href = donate;
+    document.getElementById('donateOpen').hidden = !canDonate;
+    document.getElementById('donateClosed').hidden = canDonate;
+
     document.querySelectorAll('[data-socials]').forEach(box=>{
       box.hidden = !box.querySelector('a:not([hidden])');
     });
@@ -921,25 +910,6 @@
       document.getElementById('episode-list').innerHTML = '<p style="color:var(--ink-soft);">Bölümlər yüklənə bilmədi.</p>';
     });
 
-  // ---- donate ----
-  let selectedAmt = null;
-  document.querySelectorAll('#amount-row button').forEach(b=>{
-    b.addEventListener('click', ()=>{
-      document.querySelectorAll('#amount-row button').forEach(x=>x.classList.remove('sel'));
-      b.classList.add('sel');
-      selectedAmt = b.dataset.amt;
-      document.getElementById('customAmt').value = '';
-    });
-  });
-  function submitDonation(){
-    const custom = document.getElementById('customAmt').value;
-    const amt = custom || selectedAmt;
-    const box = document.getElementById('donate-confirm');
-    if(!amt){ alert('Zəhmət olmasa məbləğ seç.'); return; }
-    box.textContent = 'Təşəkkürlər. ' + amt + ' AZN dəstəyin qeydə alındı.';
-    box.classList.add('show');
-  }
-
   // ---- help forms (brauzerdə şifrələnir, bax: js/sifre.js) ----
   function openForms(publicKey){
     document.querySelectorAll('form[data-secure]').forEach(form=>{
@@ -982,9 +952,6 @@
     })
     .catch(err => console.error('Formalar açılmadı:', err));
 
-  function showConfirm(id){
-    document.getElementById(id).classList.add('show');
-  }
 </script>
 
 </body>

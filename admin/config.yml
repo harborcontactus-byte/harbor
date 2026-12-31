@@ -64,3 +64,4 @@ collections:
           - { label: "İanə sponsoru sayı", name: "stat_donors", widget: "string", required: false, hint: "Boş qalsa, saytda görünmür" }
           - { label: "Instagram linki", name: "instagram", widget: "string", required: false, hint: "https:// ilə başlamalıdır. Boş qalsa, ikon gizlənir" }
           - { label: "Telegram linki", name: "telegram", widget: "string", required: false, hint: "https:// ilə başlamalıdır. Boş qalsa, ikon gizlənir" }
+          - { label: "İanə linki", name: "donate_url", widget: "string", required: false, hint: "Məsələn, Kofe.al səhifənin linki. https:// ilə başlamalıdır. Boş qalsa, ianə düyməsi gizlənir" }
