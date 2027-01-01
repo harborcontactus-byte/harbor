@@ -183,7 +183,7 @@ window.HarborDil = (() => {
       "Kafkasya'nın trans ve kuir topluluğu için medya. Topluluk için, topluluk tarafından."],
     ['Səhifələr', 'Pages', 'Страницы', 'Sayfalar'],
     ['Bizi izlə', 'Follow us', 'Мы в соцсетях', 'Bizi takip et'],
-    ['Harbor. İcma üçün, icma tərəfindən. © 2026', 'Harbor. For the community, by the community. © 2026', 'Harbor. Для сообщества, силами сообщества. © 2026', 'Harbor. Topluluk için, topluluk tarafından. © 2026'],
+    ['Harbor. İcma üçün, icma tərəfindən. © 2027', 'Harbor. For the community, by the community. © 2027', 'Harbor. Для сообщества, силами сообщества. © 2027', 'Harbor. Topluluk için, topluluk tarafından. © 2027'],
     ["Baxış rejimi: bu səhifədəki qaralamaları ziyarətçilər görmür.", "Preview mode: visitors cannot see the drafts on this page.", "Режим просмотра: посетители не видят черновики на этой странице.", "Önizleme modu: ziyaretçiler bu sayfadaki taslakları görmez."],
     ["Axtarış", "Search", "Поиск", "Arama"],
     ["Məqalə, xəbər və podcast axtar", "Search articles, news and podcasts", "Искать статьи, новости и подкасты", "Makale, haber ve podcast ara"],
